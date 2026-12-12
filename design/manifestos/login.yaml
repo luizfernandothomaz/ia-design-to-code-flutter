@@ -1,0 +1,23 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: login
+modulo: auth
+imagens:
+  padrao: design/telas/auth/login.png
+  estados:
+    erro: design/telas/auth/login--erro.png
+design:
+  designer: "Nome do designer"     # quem é dono da tela no Figma (o git não sabe disso)
+  figma_link: ""                    # opcional: link do frame
+  versao_aprovada_em: "2026-12-12"
+codigo:
+  tela: lib/features/auth/login/login_screen.dart
+  mock: lib/features/auth/login/login_mock.dart
+  componentes_usados:
+    - lib/design_system/components/app_button.dart
+    - lib/design_system/components/app_text_field.dart
+testes:
+  widget: test/features/auth/login/login_screen_test.dart
+  golden: test/features/auth/login/login_screen_golden_test.dart
+openspec:
+  spec: openspec/specs/auth/spec.md
+divergencias_conhecidas: []        # preenchido pelo de-para / diff quando o código ainda não bate com a imagem
