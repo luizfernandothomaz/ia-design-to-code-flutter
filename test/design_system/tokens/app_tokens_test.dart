@@ -87,6 +87,7 @@ void main() {
       'primary': AppColors.primary,
       'primaryPressed': AppColors.primaryPressed,
       'primaryDisabled': AppColors.primaryDisabled,
+      'primarySoft': AppColors.primarySoft,
       'onPrimary': AppColors.onPrimary,
       'background': AppColors.background,
       'surface': AppColors.surface,
@@ -105,6 +106,7 @@ void main() {
       'error': AppColors.error,
       'warning': AppColors.warning,
       'info': AppColors.info,
+      'infoSoft': AppColors.infoSoft,
       'favorite': AppColors.favorite,
       'rating': AppColors.rating,
     };
@@ -194,6 +196,26 @@ void main() {
     expect(AppSizes.focusBorderWidth, botao['bordaFoco']);
     final campo = comp['campoTexto'] as Map<String, dynamic>;
     expect(AppSizes.inputHeight, campo['altura']);
+    expect(AppSizes.inputPaddingHorizontal, esp[campo['paddingHorizontalRegular']]);
+    expect(AppSizes.inputPaddingHorizontalCompact, esp[campo['paddingHorizontalCompact']]);
+    expect(AppSizes.selectPaddingRight, esp[campo['paddingDireitaSelect']]);
+    expect(AppSizes.inputLabelGap, esp[campo['gapLabel']]);
+    final icones = comp['icone'] as Map<String, dynamic>;
+    final radio = comp['radio'] as Map<String, dynamic>;
+    expect(AppSizes.radioSize, icones[radio['tamanho']]);
+    expect(AppSizes.radioDotSize, esp[radio['ponto']]);
+    expect(AppSizes.radioLabelGap, esp[radio['gapLabel']]);
+    expect(AppSizes.controlBorderWidth, radio['borda']);
+    final check = comp['checkbox'] as Map<String, dynamic>;
+    expect(AppSizes.checkboxSize, icones[check['tamanhoRegular']]);
+    expect(AppSizes.checkboxSizeCompact, icones[check['tamanhoCompact']]);
+    expect(AppSizes.controlBorderWidth, check['borda']);
+    expect(AppSizes.checkboxTilePaddingHorizontal, esp[check['paddingHorizontalRegular']]);
+    expect(AppSizes.checkboxTilePaddingHorizontalCompact,
+        esp[check['paddingHorizontalCompact']]);
+    expect(AppSizes.checkboxTilePaddingVertical, esp[check['paddingVertical']]);
+    expect(AppSizes.checkboxTileGap, esp[check['gapRegular']]);
+    expect(AppSizes.checkboxTileGapCompact, esp[check['gapCompact']]);
     final icone = comp['icone'] as Map<String, dynamic>;
     expect(AppSizes.iconSm, icone['tamanhoSm']);
     expect(AppSizes.iconMd, icone['tamanhoMd']);
