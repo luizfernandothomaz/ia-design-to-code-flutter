@@ -96,6 +96,7 @@ void main() {
       'textSecondary': AppColors.textSecondary,
       'textMuted': AppColors.textMuted,
       'placeholder': AppColors.placeholder,
+      'textDisabled': AppColors.textDisabled,
       'border': AppColors.border,
       'borderHover': AppColors.borderHover,
       'borderSubtle': AppColors.borderSubtle,
@@ -187,6 +188,9 @@ void main() {
         esp[botao['paddingHorizontalMedium']]);
     expect(AppSizes.buttonPaddingHorizontalLarge,
         esp[botao['paddingHorizontalLarge']]);
+    expect(AppSizes.buttonPaddingHorizontalCard,
+        esp[botao['paddingHorizontalCard']]);
+    expect(AppSizes.buttonIconGap, esp[botao['gapIcone']]);
     expect(AppSizes.focusBorderWidth, botao['bordaFoco']);
     final campo = comp['campoTexto'] as Map<String, dynamic>;
     expect(AppSizes.inputHeight, campo['altura']);

@@ -86,6 +86,7 @@ abstract final class AppColors {
   static const textSecondary = AppPalette.secondary300;
   static const textMuted = AppPalette.secondary400;
   static const placeholder = AppPalette.secondary300;
+  static const textDisabled = AppPalette.secondary200;
 
   static const border = AppPalette.secondary300;
   static const borderHover = AppPalette.secondary400;
@@ -178,6 +179,8 @@ abstract final class AppSizes {
   static const double buttonPaddingHorizontalSmall = AppSpacing.md;
   static const double buttonPaddingHorizontalMedium = AppSpacing.md;
   static const double buttonPaddingHorizontalLarge = AppSpacing.xl;
+  static const double buttonPaddingHorizontalCard = AppSpacing.lg;
+  static const double buttonIconGap = AppSpacing.xs;
   static const double focusBorderWidth = 1;
 
   /// Caixa do ícone. Sm: seta de campos, specs do card mobile;
