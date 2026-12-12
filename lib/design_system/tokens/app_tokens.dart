@@ -1,0 +1,191 @@
+// Espelho de design/estilos/tokens.json. Não edite um sem o outro:
+// test/design_system/tokens/app_tokens_test.dart compara os dois.
+import 'package:flutter/widgets.dart';
+
+/// Paletas completas do Figma (Color Styles). Prefira [AppColors] nas telas.
+abstract final class AppPalette {
+  static const white = Color(0xFFFFFFFF);
+
+  static const primary100 = Color(0xFFD6E4FD);
+  static const primary200 = Color(0xFFAEC8FC);
+  static const primary300 = Color(0xFF85A8F8);
+  static const primary400 = Color(0xFF658DF1);
+  static const primary500 = Color(0xFF3563E9);
+  static const primary600 = Color(0xFF264BC8);
+  static const primary700 = Color(0xFF1A37A7);
+  static const primary800 = Color(0xFF102587);
+  static const primary900 = Color(0xFF0A196F);
+
+  static const secondary100 = Color(0xFFE0E9F4);
+  static const secondary200 = Color(0xFFC3D4E9);
+  static const secondary300 = Color(0xFF90A3BF);
+  static const secondary400 = Color(0xFF596780);
+  static const secondary500 = Color(0xFF1A202C);
+  static const secondary600 = Color(0xFF131825);
+  static const secondary700 = Color(0xFF0D121F);
+  static const secondary800 = Color(0xFF080C19);
+  static const secondary900 = Color(0xFF040815);
+
+  static const success100 = Color(0xFFF5FCD2);
+  static const success200 = Color(0xFFE8FAA6);
+  static const success300 = Color(0xFFD3F178);
+  static const success400 = Color(0xFFBCE455);
+  static const success500 = Color(0xFF9CD323);
+  static const success600 = Color(0xFF7FB519);
+  static const success700 = Color(0xFF659711);
+  static const success800 = Color(0xFF4C7A0B);
+  static const success900 = Color(0xFF3B6506);
+
+  static const error100 = Color(0xFFFFE7D3);
+  static const error200 = Color(0xFFFFC8A6);
+  static const error300 = Color(0xFFFFA37A);
+  static const error400 = Color(0xFFFF7F59);
+  static const error500 = Color(0xFFFF4423);
+  static const error600 = Color(0xFFDB2719);
+  static const error700 = Color(0xFFB71112);
+  static const error800 = Color(0xFF930B16);
+  static const error900 = Color(0xFF7A0619);
+
+  static const warning100 = Color(0xFFFFF8D7);
+  static const warning200 = Color(0xFFFFEFB0);
+  static const warning300 = Color(0xFFFFE488);
+  static const warning400 = Color(0xFFFFD96B);
+  static const warning500 = Color(0xFFFFC73A);
+  static const warning600 = Color(0xFFDBA32A);
+  static const warning700 = Color(0xFFB7821D);
+  static const warning800 = Color(0xFF936312);
+  static const warning900 = Color(0xFF7A4D0B);
+
+  static const info100 = Color(0xFFDCF3FF);
+  static const info200 = Color(0xFFBAE5FF);
+  static const info300 = Color(0xFF98D3FF);
+  static const info400 = Color(0xFF7EC2FF);
+  static const info500 = Color(0xFF54A6FF);
+  static const info600 = Color(0xFF3D81DB);
+  static const info700 = Color(0xFF2A60B7);
+  static const info800 = Color(0xFF1A4393);
+  static const info900 = Color(0xFF102E7A);
+
+  /// Fora das paletas do Figma (fundo de campos/telas). Aprovado em 2026-12-12.
+  static const surfaceMuted = Color(0xFFF6F7F9);
+}
+
+/// Cores semânticas: é isto que telas e componentes usam.
+abstract final class AppColors {
+  static const primary = AppPalette.primary500;
+  static const primaryPressed = AppPalette.primary700;
+  static const primaryDisabled = AppPalette.primary200;
+  static const onPrimary = AppPalette.white;
+
+  static const background = AppPalette.surfaceMuted;
+  static const surface = AppPalette.white;
+  static const surfaceMuted = AppPalette.surfaceMuted;
+  static const surfacePressed = AppPalette.primary100;
+
+  static const textPrimary = AppPalette.secondary500;
+  static const textSecondary = AppPalette.secondary300;
+  static const textMuted = AppPalette.secondary400;
+  static const placeholder = AppPalette.secondary300;
+
+  static const border = AppPalette.secondary300;
+  static const borderHover = AppPalette.secondary400;
+  static const borderSubtle = AppPalette.primary100;
+  static const focusRing = AppPalette.primary100;
+
+  static const success = AppPalette.success500;
+  static const error = AppPalette.error500;
+  static const warning = AppPalette.warning500;
+  static const info = AppPalette.info500;
+
+  static const favorite = AppPalette.error500;
+  static const rating = AppPalette.warning500;
+}
+
+abstract final class AppFontWeights {
+  static const regular = FontWeight.w400;
+  static const medium = FontWeight.w500;
+  static const semibold = FontWeight.w600;
+  static const bold = FontWeight.w700;
+}
+
+/// Um estilo do Figma nos 4 pesos (Regular, Medium, Semibold, Bold).
+class AppTextStyleSet {
+  const AppTextStyleSet({required this.fontSize, this.height});
+
+  static const fontFamily = 'PlusJakartaSans';
+
+  final double fontSize;
+
+  /// null = "Auto" no Figma (altura natural da fonte).
+  final double? height;
+
+  TextStyle _weight(FontWeight weight) => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: fontSize,
+        height: height,
+        fontWeight: weight,
+      );
+
+  TextStyle get regular => _weight(AppFontWeights.regular);
+  TextStyle get medium => _weight(AppFontWeights.medium);
+  TextStyle get semibold => _weight(AppFontWeights.semibold);
+  TextStyle get bold => _weight(AppFontWeights.bold);
+}
+
+/// Uso: `AppTextStyles.body.semibold`.
+abstract final class AppTextStyles {
+  static const display = AppTextStyleSet(fontSize: 72, height: 1.1);
+  static const h1 = AppTextStyleSet(fontSize: 40, height: 1.2);
+  static const h2 = AppTextStyleSet(fontSize: 36, height: 1.2);
+  static const h3 = AppTextStyleSet(fontSize: 32, height: 1.4);
+  static const h4 = AppTextStyleSet(fontSize: 24, height: 1.2);
+  static const h5 = AppTextStyleSet(fontSize: 20, height: 1.4);
+  static const title = AppTextStyleSet(fontSize: 18, height: 1.4);
+  static const body = AppTextStyleSet(fontSize: 16, height: 1.4);
+  static const bodySmall = AppTextStyleSet(fontSize: 14, height: 1.4);
+  static const caption = AppTextStyleSet(fontSize: 12);
+}
+
+abstract final class AppSpacing {
+  static const double xxs = 4;
+  static const double xs = 8;
+  static const double sm = 12;
+  static const double md = 16;
+  static const double lg = 20;
+  static const double xl = 24;
+  static const double xxl = 32;
+  static const double xxxl = 40;
+  static const double huge = 48;
+}
+
+abstract final class AppRadius {
+  static const double button = 4;
+  static const double card = 10;
+  static const double input = 10;
+  static const double full = 999;
+
+  static const buttonAll = BorderRadius.all(Radius.circular(button));
+  static const cardAll = BorderRadius.all(Radius.circular(card));
+  static const inputAll = BorderRadius.all(Radius.circular(input));
+}
+
+/// Medidas fixas de componentes (não são espaçamentos).
+abstract final class AppSizes {
+  static const double buttonHeightSmall = 28;
+  static const double buttonHeightMedium = 36;
+  static const double buttonHeightLarge = 52;
+  static const double buttonHeightCard = 44;
+  static const double buttonPaddingHorizontalSmall = AppSpacing.md;
+  static const double buttonPaddingHorizontalMedium = AppSpacing.md;
+  static const double buttonPaddingHorizontalLarge = AppSpacing.xl;
+  static const double focusBorderWidth = 1;
+
+  /// Caixa do ícone. Sm: seta de campos, specs do card mobile;
+  /// Md: estrelas, coração do card mobile; Lg: padrão.
+  static const double iconSm = 16;
+  static const double iconMd = 20;
+  static const double iconLg = 24;
+
+  static const double inputHeight = 56;
+  static const double cardPadding = AppSpacing.xl;
+}

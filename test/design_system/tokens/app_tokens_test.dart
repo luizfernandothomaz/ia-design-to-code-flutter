@@ -1,0 +1,209 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:design_to_code/design_system/app_theme.dart';
+import 'package:design_to_code/design_system/tokens/app_tokens.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Garante que lib/design_system/tokens/app_tokens.dart espelha
+/// design/estilos/tokens.json (a fonte da verdade).
+void main() {
+  final json =
+      jsonDecode(File('design/estilos/tokens.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final paleta = json['paleta'] as Map<String, dynamic>;
+
+  Color hex(String value) =>
+      Color(int.parse('FF${value.replaceFirst('#', '')}', radix: 16));
+
+  Color resolve(String ref) {
+    final [grupo, tom] = ref.split('.');
+    return hex((paleta[grupo] as Map<String, dynamic>)[tom] as String);
+  }
+
+  group('paleta', () {
+    const dart = <String, Map<String, Color>>{
+      'primary': {
+        '0': AppPalette.white,
+        '100': AppPalette.primary100, '200': AppPalette.primary200,
+        '300': AppPalette.primary300, '400': AppPalette.primary400,
+        '500': AppPalette.primary500, '600': AppPalette.primary600,
+        '700': AppPalette.primary700, '800': AppPalette.primary800,
+        '900': AppPalette.primary900,
+      },
+      'secondary': {
+        '100': AppPalette.secondary100, '200': AppPalette.secondary200,
+        '300': AppPalette.secondary300, '400': AppPalette.secondary400,
+        '500': AppPalette.secondary500, '600': AppPalette.secondary600,
+        '700': AppPalette.secondary700, '800': AppPalette.secondary800,
+        '900': AppPalette.secondary900,
+      },
+      'success': {
+        '100': AppPalette.success100, '200': AppPalette.success200,
+        '300': AppPalette.success300, '400': AppPalette.success400,
+        '500': AppPalette.success500, '600': AppPalette.success600,
+        '700': AppPalette.success700, '800': AppPalette.success800,
+        '900': AppPalette.success900,
+      },
+      'error': {
+        '100': AppPalette.error100, '200': AppPalette.error200,
+        '300': AppPalette.error300, '400': AppPalette.error400,
+        '500': AppPalette.error500, '600': AppPalette.error600,
+        '700': AppPalette.error700, '800': AppPalette.error800,
+        '900': AppPalette.error900,
+      },
+      'warning': {
+        '100': AppPalette.warning100, '200': AppPalette.warning200,
+        '300': AppPalette.warning300, '400': AppPalette.warning400,
+        '500': AppPalette.warning500, '600': AppPalette.warning600,
+        '700': AppPalette.warning700, '800': AppPalette.warning800,
+        '900': AppPalette.warning900,
+      },
+      'info': {
+        '100': AppPalette.info100, '200': AppPalette.info200,
+        '300': AppPalette.info300, '400': AppPalette.info400,
+        '500': AppPalette.info500, '600': AppPalette.info600,
+        '700': AppPalette.info700, '800': AppPalette.info800,
+        '900': AppPalette.info900,
+      },
+      'extra': {'surfaceMuted': AppPalette.surfaceMuted},
+    };
+
+    for (final MapEntry(key: grupo, value: tons) in paleta.entries) {
+      test(grupo, () {
+        final esperado = {
+          for (final MapEntry(:key, :value)
+              in (tons as Map<String, dynamic>).entries)
+            if (!key.startsWith('_')) key: hex(value as String),
+        };
+        expect(dart[grupo], esperado);
+      });
+    }
+  });
+
+  test('cores semânticas', () {
+    const dart = <String, Color>{
+      'primary': AppColors.primary,
+      'primaryPressed': AppColors.primaryPressed,
+      'primaryDisabled': AppColors.primaryDisabled,
+      'onPrimary': AppColors.onPrimary,
+      'background': AppColors.background,
+      'surface': AppColors.surface,
+      'surfaceMuted': AppColors.surfaceMuted,
+      'surfacePressed': AppColors.surfacePressed,
+      'textPrimary': AppColors.textPrimary,
+      'textSecondary': AppColors.textSecondary,
+      'textMuted': AppColors.textMuted,
+      'placeholder': AppColors.placeholder,
+      'border': AppColors.border,
+      'borderHover': AppColors.borderHover,
+      'borderSubtle': AppColors.borderSubtle,
+      'focusRing': AppColors.focusRing,
+      'success': AppColors.success,
+      'error': AppColors.error,
+      'warning': AppColors.warning,
+      'info': AppColors.info,
+      'favorite': AppColors.favorite,
+      'rating': AppColors.rating,
+    };
+    final cores = json['cores'] as Map<String, dynamic>;
+    expect(dart, {
+      for (final MapEntry(:key, :value) in cores.entries)
+        key: resolve(value as String),
+    });
+  });
+
+  test('tipografia', () {
+    final tipo = json['tipografia'] as Map<String, dynamic>;
+    final estilos = tipo['estilos'] as Map<String, dynamic>;
+    const dart = <String, AppTextStyleSet>{
+      'display': AppTextStyles.display,
+      'h1': AppTextStyles.h1,
+      'h2': AppTextStyles.h2,
+      'h3': AppTextStyles.h3,
+      'h4': AppTextStyles.h4,
+      'h5': AppTextStyles.h5,
+      'title': AppTextStyles.title,
+      'body': AppTextStyles.body,
+      'bodySmall': AppTextStyles.bodySmall,
+      'caption': AppTextStyles.caption,
+    };
+    expect(dart.keys.toSet(), estilos.keys.toSet());
+    for (final MapEntry(:key, :value) in estilos.entries) {
+      final e = value as Map<String, dynamic>;
+      expect(dart[key]!.fontSize, (e['tamanho'] as num).toDouble(), reason: key);
+      expect(dart[key]!.height, (e['alturaLinha'] as num?)?.toDouble(),
+          reason: key);
+    }
+
+    final pesos = tipo['pesos'] as Map<String, dynamic>;
+    const set = AppTextStyles.body;
+    expect(set.regular.fontWeight!.value, pesos['regular']);
+    expect(set.medium.fontWeight!.value, pesos['medium']);
+    expect(set.semibold.fontWeight!.value, pesos['semibold']);
+    expect(set.bold.fontWeight!.value, pesos['bold']);
+    expect(set.regular.fontFamily, AppTextStyleSet.fontFamily);
+  });
+
+  test('espaçamento', () {
+    const dart = <String, double>{
+      'xxs': AppSpacing.xxs,
+      'xs': AppSpacing.xs,
+      'sm': AppSpacing.sm,
+      'md': AppSpacing.md,
+      'lg': AppSpacing.lg,
+      'xl': AppSpacing.xl,
+      'xxl': AppSpacing.xxl,
+      'xxxl': AppSpacing.xxxl,
+      'huge': AppSpacing.huge,
+    };
+    final esp = json['espacamento'] as Map<String, dynamic>;
+    expect(dart, {
+      for (final MapEntry(:key, :value) in esp.entries)
+        if (!key.startsWith('_')) key: (value as num).toDouble(),
+    });
+  });
+
+  test('raio', () {
+    final raio = json['raio'] as Map<String, dynamic>;
+    expect(AppRadius.button, raio['button']);
+    expect(AppRadius.card, raio['card']);
+    expect(AppRadius.input, raio['input']);
+    expect(AppRadius.full, raio['full']);
+  });
+
+  test('medidas de componentes', () {
+    final comp = json['componentes'] as Map<String, dynamic>;
+    final botao = comp['botao'] as Map<String, dynamic>;
+    final esp = json['espacamento'] as Map<String, dynamic>;
+    expect(AppSizes.buttonHeightSmall, botao['alturaSmall']);
+    expect(AppSizes.buttonHeightMedium, botao['alturaMedium']);
+    expect(AppSizes.buttonHeightLarge, botao['alturaLarge']);
+    expect(AppSizes.buttonHeightCard, botao['alturaCard']);
+    expect(AppSizes.buttonPaddingHorizontalSmall,
+        esp[botao['paddingHorizontalSmall']]);
+    expect(AppSizes.buttonPaddingHorizontalMedium,
+        esp[botao['paddingHorizontalMedium']]);
+    expect(AppSizes.buttonPaddingHorizontalLarge,
+        esp[botao['paddingHorizontalLarge']]);
+    expect(AppSizes.focusBorderWidth, botao['bordaFoco']);
+    final campo = comp['campoTexto'] as Map<String, dynamic>;
+    expect(AppSizes.inputHeight, campo['altura']);
+    final icone = comp['icone'] as Map<String, dynamic>;
+    expect(AppSizes.iconSm, icone['tamanhoSm']);
+    expect(AppSizes.iconMd, icone['tamanhoMd']);
+    expect(AppSizes.iconLg, icone['tamanhoLg']);
+    final card = comp['card'] as Map<String, dynamic>;
+    expect(AppSizes.cardPadding, esp[card['padding']]);
+  });
+
+  test('tema usa os tokens', () {
+    final theme = AppTheme.light;
+    expect(theme.colorScheme.primary, AppColors.primary);
+    expect(theme.scaffoldBackgroundColor, AppColors.background);
+    expect(theme.textTheme.bodyLarge!.fontFamily, AppTextStyleSet.fontFamily);
+    expect(theme.textTheme.bodyLarge!.color, AppColors.textPrimary);
+    expect(theme.inputDecorationTheme.fillColor, AppColors.surfaceMuted);
+  });
+}
