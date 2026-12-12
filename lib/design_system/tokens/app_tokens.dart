@@ -210,4 +210,26 @@ abstract final class AppSizes {
   static const double checkboxTileGap = AppSpacing.xl;
   static const double checkboxTileGapCompact = AppSpacing.md;
   static const double cardPadding = AppSpacing.xl;
+  static const double cardPaddingCompact = AppSpacing.md;
+
+  /// Card de carro: alturas medidas (web 304x388; carrossel mobile 240x286;
+  /// lista mobile 327x240). A imagem ocupa o espaço que sobra.
+  static const double carCardHeight = 388;
+  static const double carCardHeightCompact = 286;
+  static const double carCardHeightHorizontal = 240;
+  static const double carCardFooterGap = AppSpacing.xl;
+  static const double carCardHeaderGapHorizontal = AppSpacing.sm;
+  static const double favoriteSize = iconLg;
+  static const double favoriteSizeCompact = iconMd;
+
+  static const double carSpecIconSize = iconLg;
+  static const double carSpecIconSizeCompact = iconSm;
+  static const double carSpecGap = AppSpacing.xxs;
+  static const double carSpecStackGap = AppSpacing.sm;
+
+  static const double ratingStarSize = iconMd;
+  static const double ratingStarSizeCompact = iconSm;
+  static const double ratingStarGap = AppSpacing.xxs;
+
+  static const double pricePeriodGap = AppSpacing.xxs;
 }
