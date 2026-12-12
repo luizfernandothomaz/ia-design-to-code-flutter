@@ -75,6 +75,7 @@ abstract final class AppColors {
   static const primary = AppPalette.primary500;
   static const primaryPressed = AppPalette.primary700;
   static const primaryDisabled = AppPalette.primary200;
+  static const primarySoft = AppPalette.primary100;
   static const onPrimary = AppPalette.white;
 
   static const background = AppPalette.surfaceMuted;
@@ -97,6 +98,7 @@ abstract final class AppColors {
   static const error = AppPalette.error500;
   static const warning = AppPalette.warning500;
   static const info = AppPalette.info500;
+  static const infoSoft = AppPalette.info100;
 
   static const favorite = AppPalette.error500;
   static const rating = AppPalette.warning500;
@@ -190,5 +192,22 @@ abstract final class AppSizes {
   static const double iconLg = 24;
 
   static const double inputHeight = 56;
+  static const double inputPaddingHorizontal = AppSpacing.xxl;
+  static const double inputPaddingHorizontalCompact = AppSpacing.xl;
+  static const double selectPaddingRight = AppSpacing.xl;
+  static const double inputLabelGap = AppSpacing.md;
+
+  static const double radioSize = iconSm;
+  static const double radioDotSize = AppSpacing.xs;
+  static const double radioLabelGap = AppSpacing.xs;
+  static const double controlBorderWidth = 1;
+
+  static const double checkboxSize = iconMd;
+  static const double checkboxSizeCompact = iconSm;
+  static const double checkboxTilePaddingHorizontal = AppSpacing.xxl;
+  static const double checkboxTilePaddingHorizontalCompact = AppSpacing.md;
+  static const double checkboxTilePaddingVertical = AppSpacing.md;
+  static const double checkboxTileGap = AppSpacing.xl;
+  static const double checkboxTileGapCompact = AppSpacing.md;
   static const double cardPadding = AppSpacing.xl;
 }
