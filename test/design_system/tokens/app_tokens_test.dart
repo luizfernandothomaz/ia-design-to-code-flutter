@@ -222,6 +222,26 @@ void main() {
     expect(AppSizes.iconLg, icone['tamanhoLg']);
     final card = comp['card'] as Map<String, dynamic>;
     expect(AppSizes.cardPadding, esp[card['padding']]);
+    expect(AppSizes.cardPaddingCompact, esp[card['paddingCompact']]);
+    final carro = comp['cardCarro'] as Map<String, dynamic>;
+    expect(AppSizes.carCardHeight, carro['alturaVertical']);
+    expect(AppSizes.carCardHeightCompact, carro['alturaVerticalCompact']);
+    expect(AppSizes.carCardHeightHorizontal, carro['alturaHorizontal']);
+    expect(AppSizes.carCardFooterGap, esp[carro['gapRodape']]);
+    expect(AppSizes.carCardHeaderGapHorizontal, esp[carro['gapCabecalhoHorizontal']]);
+    expect(AppSizes.favoriteSize, icone[carro['favoritoRegular']]);
+    expect(AppSizes.favoriteSizeCompact, icone[carro['favoritoCompact']]);
+    final spec = comp['specCarro'] as Map<String, dynamic>;
+    expect(AppSizes.carSpecIconSize, icone[spec['iconeRegular']]);
+    expect(AppSizes.carSpecIconSizeCompact, icone[spec['iconeCompact']]);
+    expect(AppSizes.carSpecGap, esp[spec['gap']]);
+    expect(AppSizes.carSpecStackGap, esp[spec['gapEmpilhado']]);
+    final avaliacao = comp['avaliacao'] as Map<String, dynamic>;
+    expect(AppSizes.ratingStarSize, icone[avaliacao['iconeRegular']]);
+    expect(AppSizes.ratingStarSizeCompact, icone[avaliacao['iconeCompact']]);
+    expect(AppSizes.ratingStarGap, esp[avaliacao['gap']]);
+    final preco = comp['preco'] as Map<String, dynamic>;
+    expect(AppSizes.pricePeriodGap, esp[preco['gapPeriodo']]);
   });
 
   test('tema usa os tokens', () {
