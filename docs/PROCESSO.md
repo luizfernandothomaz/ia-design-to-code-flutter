@@ -32,22 +32,26 @@ Figma ──export PNG──▶ design/telas  ──▶ [construir-tela] ──�
 10. Designer aprova a tela → exporta PNG → commit `design(<tela>): nova tela [designer: Nome]`.
 11. Skill **construir-tela**: monta a tela só com componentes/tokens, com mock, testes, golden e manifesto.
     Se faltar componente ou token, ela para e pergunta.
-12. Você compara golden × Figma lado a lado e aprova.
+12. Skill **validar-funcionalidade**: todo elemento clicável da tela faz algo (navega, muda estado
+    ou dado) ou fica em `interacoes_pendentes` do manifesto com motivo.
+13. Você compara golden × Figma lado a lado e aprova.
 
 ## Fase 3: mudança de design numa tela existente
-13. Designer altera o Figma → exporta com o MESMO nome → commit.
-14. Skill **diff-design**: lista o que mudou, quem implementou a tela (nome, data, hora pelo git),
+14. Designer altera o Figma → exporta com o MESMO nome → commit.
+15. Skill **diff-design**: lista o que mudou, quem implementou a tela (nome, data, hora pelo git),
     quem é o designer, quais outras telas são afetadas, e gera a change do OpenSpec.
-15. Você aprova a change → implementação → goldens atualizados só das telas listadas.
+16. Você aprova a change → implementação → goldens atualizados só das telas listadas.
 
 ## Portão de qualidade (sempre, antes de subir para ambiente)
-16. `scripts/verificar.sh`: analyze + proibição de estilo literal + manifesto obrigatório + TODOS os testes.
-17. Na CI (GitHub Actions), o mesmo script roda em todo PR e bloqueia merge se falhar.
+17. `scripts/verificar.sh`: analyze + proibição de estilo literal + manifesto obrigatório +
+    proibição de callback vazio + TODOS os testes (inclui o teste de funcionalidade que toca tudo).
+18. Na CI (GitHub Actions), o mesmo script roda em todo PR e bloqueia merge se falhar.
     Golden alterado no PR = revisor olha a imagem antes/depois.
 
 ## Como a regra "nada novo quebra o antigo" é garantida
 - Golden test de cada tela e componente: qualquer mudança visual não planejada quebra o teste.
 - Widget tests de comportamento por tela.
+- Teste de funcionalidade: toca todo elemento clicável de cada rota e falha se nada acontecer.
 - Atualização de golden só com filtro de pasta e só para telas listadas na change.
 - CI rodando a suíte inteira, não só os testes da feature.
 

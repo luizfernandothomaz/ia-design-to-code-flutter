@@ -171,6 +171,9 @@ class _AppButtonState extends State<AppButton> {
       button: true,
       enabled: _enabled,
       label: widget.semanticLabel,
+      // Só ícone: a semântica dos filhos é excluída, então a ação de toque
+      // precisa estar aqui (senão leitor de tela não aciona o botão).
+      onTap: isIconOnly && _enabled ? _activate : null,
       excludeSemantics: isIconOnly,
       child: FocusableActionDetector(
         enabled: _enabled,

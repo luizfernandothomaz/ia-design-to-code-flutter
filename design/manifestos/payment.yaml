@@ -41,6 +41,30 @@ testes:
   golden: test/features/payment/payment/payment_screen_golden_test.dart
 openspec:
   change: openspec/changes/tela-payment/proposal.md
+interacoes_pendentes:   # aparece na tela mas ainda não funciona (teste: test/features/funcionalidade_test.dart)
+  - "Favorites: tela de destino não existe no design"
+  - "Notifications, new: tela de destino não existe no design"
+  - "Settings: tela de destino não existe no design"
+  - "Profile: tela de destino não existe no design"
+  - "Locations / Select your city: seletor de cidade/data/hora sem design"
+  - "Date / Select your date: seletor de cidade/data/hora sem design"
+  - "Time / Select your time: seletor de cidade/data/hora sem design"
+  - "Rent Now: tela de confirmação não existe no design"
+  - "Apply now: sem design do retorno do cupom (aplicado / inválido)"
+  - "How it works: página do rodapé não existe no design"
+  - "Featured: página do rodapé não existe no design"
+  - "Partnership: página do rodapé não existe no design"
+  - "Bussiness Relation: página do rodapé não existe no design"
+  - "Events: página do rodapé não existe no design"
+  - "Blog: página do rodapé não existe no design"
+  - "Podcast: página do rodapé não existe no design"
+  - "Invite a friend: página do rodapé não existe no design"
+  - "Discord: página do rodapé não existe no design"
+  - "Instagram: página do rodapé não existe no design"
+  - "Twitter: página do rodapé não existe no design"
+  - "Facebook: página do rodapé não existe no design"
+  - "Privacy & Policy: página do rodapé não existe no design"
+  - "Terms & Condition: página do rodapé não existe no design"
 divergencias_conhecidas:
   - "Foto do carro no resumo na altura da miniatura da galeria, 124 (imagem: 132 × 108; decisão 2026-12-13)."
   - "Escudo de 'All your data are safe' em iconLg 24 (imagem: ~32; decisão 2026-12-13) e com traço linear fino."

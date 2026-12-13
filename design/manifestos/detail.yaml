@@ -39,6 +39,27 @@ testes:
   golden: test/features/detail/detail/detail_screen_golden_test.dart
 openspec:
   change: openspec/changes/tela-detail/proposal.md
+interacoes_pendentes:   # aparece na tela mas ainda não funciona (teste: test/features/funcionalidade_test.dart)
+  - "Filter: painel de filtros da busca sem design"
+  - "Favorites: tela de destino não existe no design"
+  - "Notifications, new: tela de destino não existe no design"
+  - "Settings: tela de destino não existe no design"
+  - "Profile: tela de destino não existe no design"
+  - "Show All: sem design da lista completa de reviews"
+  - "How it works: página do rodapé não existe no design"
+  - "Featured: página do rodapé não existe no design"
+  - "Partnership: página do rodapé não existe no design"
+  - "Bussiness Relation: página do rodapé não existe no design"
+  - "Events: página do rodapé não existe no design"
+  - "Blog: página do rodapé não existe no design"
+  - "Podcast: página do rodapé não existe no design"
+  - "Invite a friend: página do rodapé não existe no design"
+  - "Discord: página do rodapé não existe no design"
+  - "Instagram: página do rodapé não existe no design"
+  - "Twitter: página do rodapé não existe no design"
+  - "Facebook: página do rodapé não existe no design"
+  - "Privacy & Policy: página do rodapé não existe no design"
+  - "Terms & Condition: página do rodapé não existe no design"
 divergencias_conhecidas:
   - "Descrição do carro em h5 e texto das reviews em bodySmall, com altura de linha 1,4 (imagem: 2,0). O card de reviews fica ~50 pt mais baixo e tudo abaixo dele sobe."
   - "Descrição quebra em 4 linhas (imagem: 3): a fonte sai ~4% mais larga."

@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:design_to_code/design_system/components/app_button/app_button.dart';
 import 'package:design_to_code/design_system/tokens/app_tokens.dart';
 import 'package:flutter/gestures.dart';
+import 'dart:ui' show SemanticsAction;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -225,6 +227,30 @@ void main() {
           const Size.square(AppSizes.buttonHeightLarge));
       expect(tester.widget<AppIcon>(find.byType(AppIcon)).size, AppSizes.iconMd);
       expect(find.bySemanticsLabel('Favoritar'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('icon-only: leitor de tela consegue tocar', (tester) async {
+      final handle = tester.ensureSemantics();
+      var toques = 0;
+      await tester.pumpWidget(_wrap(AppButton.icon(
+        icon: AppIcons.heartLinear,
+        semanticLabel: 'Favoritar',
+        onPressed: () => toques++,
+      )));
+
+      tester.semantics.tap(find.semantics.byLabel('Favoritar'));
+      expect(toques, 1);
+      handle.dispose();
+    });
+
+    testWidgets('com texto: um único alvo de toque na semântica', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_wrap(AppButton(label: 'Rent Now', onPressed: () {})));
+      expect(
+        find.semantics.byAction(SemanticsAction.tap).evaluate(),
+        hasLength(1),
+      );
       handle.dispose();
     });
 

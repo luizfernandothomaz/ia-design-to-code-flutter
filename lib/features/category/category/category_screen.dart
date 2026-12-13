@@ -92,14 +92,14 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       title: column.title,
                       links: [
                         for (final link in column.links)
-                          AppFooterLink(link, onTap: () {}),
+                          AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                       ],
                     ),
                 ],
                 copyright: data.copyright,
                 legalLinks: [
                   for (final link in data.legalLinks)
-                    AppFooterLink(link, onTap: () {}),
+                    AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                 ],
               ),
             ],
@@ -114,33 +114,33 @@ class _CategoryScreenState extends State<CategoryScreen> {
     search: AppSearchField(
       key: const Key('category-search'),
       hint: data.searchHint,
-      onFilter: () {},
+      onFilter: () {}, // interacao-pendente (manifesto)
     ),
     actions: [
       AppIconButton(
         key: const Key('category-favorites'),
         icon: AppIcons.heartBold,
         semanticLabel: 'Favorites',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('category-notifications'),
         icon: AppIcons.notificationBold,
         semanticLabel: 'Notifications',
         showBadge: true,
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('category-settings'),
         icon: AppIcons.setting2Bold,
         semanticLabel: 'Settings',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppAvatar(
         key: const Key('category-profile'),
         image: data.avatar,
         semanticLabel: 'Profile',
-        onTap: () {},
+        onTap: () {}, // interacao-pendente (manifesto)
       ),
     ],
   );
@@ -199,10 +199,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
     tone: mode == _RentalMode.pickUp ? AppRadioTone.primary : AppRadioTone.info,
     size: RentalPickerPanelSize.narrow,
     selected: true,
-    onSelected: () {},
+    onSelected: () {}, // interacao-pendente (manifesto)
     fields: [
       for (final field in data.pickerFields)
-        RentalPickerField(label: field.label, hint: field.hint, onTap: () {}),
+        RentalPickerField(label: field.label, hint: field.hint, onTap: () {}), // interacao-pendente (manifesto)
     ],
   );
 
@@ -211,7 +211,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     pickUp: _picker(_RentalMode.pickUp),
     dropOff: _picker(_RentalMode.dropOff),
     swapKey: const Key('category-swap'),
-    onSwap: () {},
+    onSwap: () {}, // interacao-pendente (manifesto)
   );
 
   Widget _grid() => AppResponsiveGrid(
@@ -247,7 +247,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
         key: const Key('category-show-more'),
         label: data.showMoreLabel,
         size: AppButtonSize.card,
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       Expanded(
         child: Align(

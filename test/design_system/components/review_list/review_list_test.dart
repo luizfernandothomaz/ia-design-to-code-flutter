@@ -3,6 +3,8 @@ import 'package:design_to_code/design_system/components/app_count_badge/app_coun
 import 'package:design_to_code/design_system/components/review_list/review_list.dart';
 import 'package:design_to_code/design_system/components/star_rating/star_rating.dart';
 import 'package:design_to_code/design_system/tokens/app_tokens.dart';
+import 'dart:ui' show SemanticsAction;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,5 +91,18 @@ void main() {
     expect(cliques, 1);
     await tester.pumpWidget(_lista(showAll: null));
     expect(find.text('Show All'), findsNothing);
+  });
+
+  testWidgets('Show All: um único alvo de toque para o leitor de tela', (
+    tester,
+  ) async {
+    final semantica = tester.ensureSemantics();
+    var cliques = 0;
+    await tester.pumpWidget(_lista(onShowAll: () => cliques++));
+    final alvos = find.semantics.byAction(SemanticsAction.tap).evaluate();
+    expect(alvos, hasLength(1));
+    tester.semantics.tap(find.semantics.byAction(SemanticsAction.tap));
+    expect(cliques, 1);
+    semantica.dispose();
   });
 }
