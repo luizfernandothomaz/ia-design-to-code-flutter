@@ -87,4 +87,41 @@ void main() {
     expect(car.center.dx, banner.center.dx);
     expect(banner.bottom - car.bottom, AppSizes.bannerPadding);
   });
+
+  testWidgets('sem actionLabel: sem botão', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        const PromoBanner(
+          title: 'Sports car',
+          text: 'Safety and comfort',
+          image: SizedBox(width: 100, height: 40),
+        ),
+      ),
+    );
+    expect(find.byType(AppButton), findsNothing);
+  });
+
+  testWidgets('expand: ocupa a altura do pai com a foto embaixo', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        const SizedBox(
+          height: 360,
+          child: PromoBanner(
+            title: 'Sports car',
+            text: 'Safety and comfort',
+            image: SizedBox(key: Key('car'), width: 100, height: 40),
+            expand: true,
+          ),
+        ),
+      ),
+    );
+    final banner = tester.getRect(find.byType(PromoBanner));
+    expect(banner.height, 360);
+    expect(
+      banner.bottom - tester.getRect(find.byKey(const Key('car'))).bottom,
+      AppSizes.bannerPadding,
+    );
+  });
 }

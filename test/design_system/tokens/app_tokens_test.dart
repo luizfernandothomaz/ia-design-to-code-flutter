@@ -327,6 +327,45 @@ void main() {
     expect(AppSizes.categorySectionGap, esp[categoria['gapSecoes']]);
     expect(AppSizes.categoryGridGap, esp[categoria['gapGrade']]);
     expect(AppSizes.categoryFooterGap, esp[categoria['gapRodape']]);
+    expect(
+      AppSizes.avatarSizeLarge,
+      (comp['avatar'] as Map<String, dynamic>)['tamanhoGrande'],
+    );
+    final galeria = comp['galeria'] as Map<String, dynamic>;
+    expect(AppSizes.galleryImageHeight, galeria['alturaImagem']);
+    expect(AppSizes.galleryThumbnailHeight, galeria['alturaMiniatura']);
+    expect(AppSizes.galleryThumbnailGap, esp[galeria['gapMiniaturas']]);
+    expect(AppSizes.gallerySelectionBorder, galeria['bordaSelecao']);
+    expect(AppSizes.gallerySelectionPadding, esp[galeria['paddingSelecao']]);
+    final painel = comp['painelCarro'] as Map<String, dynamic>;
+    expect(AppSizes.carDetailPadding, esp[painel['padding']]);
+    expect(AppSizes.carDetailNameGap, esp[painel['gapNomeAvaliacao']]);
+    expect(AppSizes.carDetailRatingGap, esp[painel['gapEstrelasTexto']]);
+    expect(AppSizes.carDetailDescriptionGap, esp[painel['gapDescricao']]);
+    expect(AppSizes.carDetailSpecsGap, esp[painel['gapSpecs']]);
+    expect(AppSizes.carDetailSpecRowGap, esp[painel['gapLinhasSpecs']]);
+    expect(AppSizes.carDetailSpecColumnGap, esp[painel['gapColunasSpecs']]);
+    final reviews = comp['reviews'] as Map<String, dynamic>;
+    expect(AppSizes.reviewsPadding, esp[reviews['padding']]);
+    expect(AppSizes.reviewsTitleBadgeGap, esp[reviews['gapTituloBadge']]);
+    expect(AppSizes.reviewsHeaderGap, esp[reviews['gapCabecalho']]);
+    expect(AppSizes.reviewsItemGap, esp[reviews['gapReviews']]);
+    expect(AppSizes.reviewAvatarGap, esp[reviews['gapAvatar']]);
+    expect(AppSizes.reviewTextGap, esp[reviews['gapTexto']]);
+    expect(AppSizes.reviewsShowAllGap, esp[reviews['gapVerTodos']]);
+    final badge = comp['badgeContagem'] as Map<String, dynamic>;
+    expect(AppSizes.countBadgeHeight, badge['altura']);
+    expect(AppSizes.countBadgeHeight, AppSizes.buttonHeightSmall);
+    expect(
+      AppSizes.countBadgePaddingHorizontal,
+      esp[badge['paddingHorizontal']],
+    );
+    final detalhe = comp['paginaDetalhe'] as Map<String, dynamic>;
+    expect(AppSizes.detailSectionGap, esp[detalhe['gapSecoes']]);
+    expect(AppSizes.detailTitleGapBefore, esp[detalhe['gapAntesTitulo']]);
+    expect(AppSizes.detailTitleGapAfter, esp[detalhe['gapDepoisTitulo']]);
+    expect(AppSizes.detailTitleInset, esp[detalhe['recuoTitulo']]);
+    expect(AppSizes.detailColumns, detalhe['colunas']);
   });
 
   test('tema usa os tokens', () {

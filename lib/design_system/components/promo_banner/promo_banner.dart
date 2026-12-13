@@ -15,23 +15,30 @@ enum PromoBannerTone {
   final AppButtonVariant buttonVariant;
 }
 
-/// Banner promocional da Home: título, texto, botão e foto do carro embaixo.
+/// Banner promocional: título, texto, botão (opcional) e foto do carro
+/// embaixo. Home: com botão. Detail: imagem principal da galeria, sem botão.
 /// Quebras de linha vêm do texto.
 class PromoBanner extends StatelessWidget {
   const PromoBanner({
     super.key,
     required this.title,
     required this.text,
-    required this.actionLabel,
-    required this.onAction,
     required this.image,
+    this.actionLabel,
+    this.onAction,
     this.tone = PromoBannerTone.info,
+    this.expand = false,
   });
 
   final String title;
   final String text;
-  final String actionLabel;
+
+  /// null = sem botão.
+  final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// true = ocupa a altura dada pelo pai, com a foto encostada embaixo.
+  final bool expand;
 
   /// Foto do carro (fundo transparente), centralizada embaixo.
   final Widget image;
@@ -51,20 +58,27 @@ class PromoBanner extends StatelessWidget {
         borderRadius: AppRadius.cardAll,
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(header: true, child: Text(title, style: titleStyle)),
           const SizedBox(height: AppSizes.bannerTitleGap),
           Text(text, style: textStyle),
-          const SizedBox(height: AppSizes.bannerButtonGap),
-          AppButton(
-            label: actionLabel,
-            onPressed: onAction,
-            size: AppButtonSize.card,
-            variant: tone.buttonVariant,
-          ),
-          Center(child: image),
+          if (actionLabel != null) ...[
+            const SizedBox(height: AppSizes.bannerButtonGap),
+            AppButton(
+              label: actionLabel!,
+              onPressed: onAction,
+              size: AppButtonSize.card,
+              variant: tone.buttonVariant,
+            ),
+          ],
+          if (expand)
+            Expanded(
+              child: Align(alignment: Alignment.bottomCenter, child: image),
+            )
+          else
+            Center(child: image),
         ],
       ),
     );

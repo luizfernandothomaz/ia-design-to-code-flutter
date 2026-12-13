@@ -1,5 +1,6 @@
 import 'package:design_to_code/design_system/app_theme.dart';
 import 'package:design_to_code/features/category/category/category_screen.dart';
+import 'package:design_to_code/features/detail/detail/detail_screen.dart';
 import 'package:design_to_code/features/home/home/home_screen.dart';
 import 'package:design_to_code/main.dart';
 import 'package:flutter/material.dart';
@@ -33,5 +34,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CategoryScreen), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  testWidgets('rota /detail abre a Detail', (tester) async {
+    _janela(tester);
+    await tester.pumpWidget(const MorentApp());
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .pushReplacementNamed(MorentApp.detailRoute);
+    await tester.pumpAndSettle();
+    expect(find.byType(DetailScreen), findsOneWidget);
   });
 }

@@ -270,6 +270,7 @@ abstract final class AppSizes {
   static const double iconButtonSize = topBarControlSize;
   static const double badgeSize = AppSpacing.sm;
   static const double avatarSize = topBarControlSize;
+  static const double avatarSizeLarge = 56;
 
   static const double bannerPadding = AppSpacing.xl;
   static const double bannerTitleGap = AppSpacing.md;
@@ -322,4 +323,40 @@ abstract final class AppSizes {
   static const double categorySectionGap = AppSpacing.xxl;
   static const double categoryGridGap = AppSpacing.xxl;
   static const double categoryFooterGap = AppSpacing.huge;
+
+  // Galeria (Detail web).
+  static const double galleryImageHeight = 360;
+  static const double galleryThumbnailHeight = 124;
+  static const double galleryThumbnailGap = AppSpacing.xl;
+  static const double gallerySelectionBorder = 2;
+  static const double gallerySelectionPadding = AppSpacing.xs;
+
+  // Painel do carro (Detail web).
+  static const double carDetailPadding = AppSpacing.xl;
+  static const double carDetailNameGap = AppSpacing.xxs;
+  static const double carDetailRatingGap = AppSpacing.xs;
+  static const double carDetailDescriptionGap = AppSpacing.xxl;
+  static const double carDetailSpecsGap = AppSpacing.xxl;
+  static const double carDetailSpecRowGap = AppSpacing.md;
+  static const double carDetailSpecColumnGap = AppSpacing.xxxl;
+
+  // Reviews (Detail web).
+  static const double reviewsPadding = AppSpacing.xl;
+  static const double reviewsTitleBadgeGap = AppSpacing.sm;
+  static const double reviewsHeaderGap = AppSpacing.xxl;
+  static const double reviewsItemGap = AppSpacing.xl;
+  static const double reviewAvatarGap = AppSpacing.md;
+  static const double reviewTextGap = AppSpacing.md;
+  static const double reviewsShowAllGap = AppSpacing.xl;
+
+  // Selo de contagem.
+  static const double countBadgeHeight = 28;
+  static const double countBadgePaddingHorizontal = AppSpacing.md;
+
+  // Página Detail web.
+  static const double detailSectionGap = AppSpacing.xxl;
+  static const double detailTitleGapBefore = AppSpacing.xxxl;
+  static const double detailTitleGapAfter = AppSpacing.xl;
+  static const double detailTitleInset = AppSpacing.xl;
+  static const int detailColumns = 3;
 }
