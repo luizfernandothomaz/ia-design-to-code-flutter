@@ -9,6 +9,7 @@ import '../../../design_system/components/app_search_field/app_search_field.dart
 import '../../../design_system/components/app_top_bar/app_top_bar.dart';
 import '../../../design_system/components/car_card/car_card.dart';
 import '../../../design_system/components/promo_banner/promo_banner.dart';
+import '../../../design_system/components/rental_picker_bar/rental_picker_bar.dart';
 import '../../../design_system/components/rental_picker_panel/rental_picker_panel.dart';
 import '../../../design_system/tokens/app_tokens.dart';
 import 'home_mock.dart';
@@ -172,20 +173,11 @@ class _HomeScreenState extends State<HomeScreen> {
     ],
   );
 
-  Widget _pickers() => Row(
-    children: [
-      Expanded(child: _picker(_RentalMode.pickUp)),
-      const SizedBox(width: AppSizes.pickerSwapGap),
-      AppButton.icon(
-        key: const Key('home-swap'),
-        icon: AppIcons.arrow3Linear,
-        semanticLabel: 'Swap pick-up and drop-off',
-        size: AppButtonSize.large,
-        onPressed: () {},
-      ),
-      const SizedBox(width: AppSizes.pickerSwapGap),
-      Expanded(child: _picker(_RentalMode.dropOff)),
-    ],
+  Widget _pickers() => RentalPickerBar(
+    pickUp: _picker(_RentalMode.pickUp),
+    dropOff: _picker(_RentalMode.dropOff),
+    swapKey: const Key('home-swap'),
+    onSwap: () {},
   );
 
   Widget _sectionTitle(String title, {Widget? trailing}) => Padding(

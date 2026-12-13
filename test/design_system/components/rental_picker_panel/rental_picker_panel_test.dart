@@ -92,4 +92,30 @@ void main() {
     );
     handle.dispose();
   });
+
+  testWidgets('narrow: padding lateral xl', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 488,
+            child: RentalPickerPanel(
+              label: 'Pick - Up',
+              selected: true,
+              onSelected: () {},
+              size: RentalPickerPanelSize.narrow,
+              fields: const [
+                RentalPickerField(label: 'Locations', hint: 'Select your city'),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(
+      tester.getTopLeft(find.byType(AppRadio)).dx -
+          tester.getTopLeft(find.byType(RentalPickerPanel)).dx,
+      AppSizes.pickerPaddingHorizontalNarrow,
+    );
+  });
 }

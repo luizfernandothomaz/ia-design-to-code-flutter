@@ -116,7 +116,11 @@ abstract final class AppFontWeights {
 
 /// Um estilo do Figma nos 4 pesos (Regular, Medium, Semibold, Bold).
 class AppTextStyleSet {
-  const AppTextStyleSet({required this.fontSize, this.height});
+  const AppTextStyleSet({
+    required this.fontSize,
+    this.height,
+    this.letterSpacing,
+  });
 
   static const fontFamily = 'PlusJakartaSans';
 
@@ -125,10 +129,14 @@ class AppTextStyleSet {
   /// null = "Auto" no Figma (altura natural da fonte).
   final double? height;
 
+  /// Espaçamento entre letras (pt); null = o da fonte.
+  final double? letterSpacing;
+
   TextStyle _weight(FontWeight weight) => TextStyle(
         fontFamily: fontFamily,
         fontSize: fontSize,
         height: height,
+        letterSpacing: letterSpacing,
         fontWeight: weight,
       );
 
@@ -150,6 +158,9 @@ abstract final class AppTextStyles {
   static const body = AppTextStyleSet(fontSize: 16, height: 1.4);
   static const bodySmall = AppTextStyleSet(fontSize: 14, height: 1.4);
   static const caption = AppTextStyleSet(fontSize: 12);
+
+  /// Rótulo em maiúsculas (TYPE, CAPACITY). O texto deve vir em maiúsculas.
+  static const overline = AppTextStyleSet(fontSize: 12, letterSpacing: 2);
 }
 
 abstract final class AppSpacing {
@@ -270,6 +281,8 @@ abstract final class AppSizes {
   static const double pickerColumnGap = AppSpacing.xl;
   static const double pickerLabelGap = AppSpacing.xs;
   static const double pickerSwapGap = AppSpacing.huge;
+  static const double pickerPaddingHorizontalNarrow = AppSpacing.xl;
+  static const double pickerOverlapGap = AppSpacing.xxxl;
 
   static const double footerPadding = AppSpacing.huge;
   static const double footerLogoGap = AppSpacing.md;
@@ -288,4 +301,25 @@ abstract final class AppSizes {
   static const double pageGridGap = AppSpacing.xxl;
   static const double pageTitleInset = AppSpacing.lg;
   static const double pageFooterGap = AppSpacing.huge;
+
+  // Barra lateral de filtros (Category web).
+  static const double filterSidebarWidth = 360;
+  static const double filterPadding = AppSpacing.xxl;
+  static const double filterGroupGap = AppSpacing.huge;
+  static const double filterTitleGap = AppSpacing.xl;
+  static const double filterOptionGap = AppSpacing.xl;
+  static const double filterCheckboxGap = AppSpacing.sm;
+  static const double filterValueGap = AppSpacing.sm;
+
+  // Slider.
+  static const double sliderTrackHeight = AppSpacing.sm;
+  static const double sliderThumbSize = iconSm;
+  static const double sliderThumbRing = AppSpacing.xxs;
+
+  // Página Category web.
+  static const double categoryPadding = AppSpacing.xxl;
+  static const int categoryColumns = 3;
+  static const double categorySectionGap = AppSpacing.xxl;
+  static const double categoryGridGap = AppSpacing.xxl;
+  static const double categoryFooterGap = AppSpacing.huge;
 }

@@ -24,8 +24,11 @@ class RentalPickerField {
   final VoidCallback? onTap;
 }
 
-/// Painel Pick-Up / Drop-Off da Home: radio com o rótulo e colunas
-/// separadas por linha vertical.
+/// Padding lateral do painel: `regular` (Home, 48) ou `narrow` (Category, 24).
+enum RentalPickerPanelSize { regular, narrow }
+
+/// Painel Pick-Up / Drop-Off: radio com o rótulo e colunas separadas por
+/// linha vertical.
 class RentalPickerPanel extends StatelessWidget {
   const RentalPickerPanel({
     super.key,
@@ -34,6 +37,7 @@ class RentalPickerPanel extends StatelessWidget {
     required this.onSelected,
     required this.fields,
     this.tone = AppRadioTone.primary,
+    this.size = RentalPickerPanelSize.regular,
   });
 
   final String label;
@@ -41,6 +45,11 @@ class RentalPickerPanel extends StatelessWidget {
   final VoidCallback? onSelected;
   final List<RentalPickerField> fields;
   final AppRadioTone tone;
+  final RentalPickerPanelSize size;
+
+  double get paddingHorizontal => size == RentalPickerPanelSize.regular
+      ? AppSizes.pickerPaddingHorizontal
+      : AppSizes.pickerPaddingHorizontalNarrow;
 
   static final labelStyle =
       AppTextStyles.body.bold.copyWith(color: AppColors.textPrimary);
@@ -52,8 +61,8 @@ class RentalPickerPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSizes.pickerPaddingHorizontal,
+      padding: EdgeInsets.symmetric(
+        horizontal: paddingHorizontal,
         vertical: AppSizes.pickerPaddingVertical,
       ),
       decoration: const BoxDecoration(

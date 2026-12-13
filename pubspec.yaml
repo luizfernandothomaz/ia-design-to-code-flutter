@@ -66,6 +66,7 @@ flutter:
         - package: vector_graphics_compiler
     # Imagens mock (recortes provisórios das telas) até o designer exportar os assets.
     - assets/mock/home/
+    - assets/mock/category/
 
   # Plus Jakarta Sans (OFL, assets/fonts/OFL.txt). Empacotada para os goldens renderizarem a fonte real.
   fonts:
