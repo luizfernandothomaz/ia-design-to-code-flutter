@@ -101,6 +101,7 @@ void main() {
       'border': AppColors.border,
       'borderHover': AppColors.borderHover,
       'borderSubtle': AppColors.borderSubtle,
+      'divider': AppColors.divider,
       'focusRing': AppColors.focusRing,
       'success': AppColors.success,
       'error': AppColors.error,
@@ -242,6 +243,15 @@ void main() {
     expect(AppSizes.ratingStarGap, esp[avaliacao['gap']]);
     final preco = comp['preco'] as Map<String, dynamic>;
     expect(AppSizes.pricePeriodGap, esp[preco['gapPeriodo']]);
+    final pagamento = comp['metodoPagamento'] as Map<String, dynamic>;
+    expect(AppSizes.paymentTileHeight, pagamento['alturaRegular']);
+    expect(AppSizes.paymentTilePadding, esp[pagamento['paddingRegular']]);
+    expect(AppSizes.paymentTilePaddingCompact, esp[pagamento['paddingCompact']]);
+    expect(AppSizes.paymentTileRadioGap, esp[pagamento['gapRadio']]);
+    expect(AppSizes.paymentTileContentGap, esp[pagamento['gapConteudoRegular']]);
+    expect(AppSizes.paymentTileContentGapCompact, esp[pagamento['gapConteudoCompact']]);
+    final divisor = comp['divisor'] as Map<String, dynamic>;
+    expect(AppSizes.dividerThickness, divisor['espessura']);
   });
 
   test('tema usa os tokens', () {
