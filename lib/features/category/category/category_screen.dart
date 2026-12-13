@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design_system/components/app_layout/app_layout.dart';
 import '../../../design_system/components/app_avatar/app_avatar.dart';
 import '../../../design_system/components/app_button/app_button.dart';
 import '../../../design_system/components/app_footer/app_footer.dart';
@@ -45,51 +46,53 @@ class _CategoryScreenState extends State<CategoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _topBar(),
-            FilterSidebarLayout(
-              sidebar: _filters(),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSizes.categoryPadding,
-                  AppSizes.categoryPadding,
-                  AppSizes.categoryPadding,
-                  AppSizes.categoryFooterGap,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _pickers(),
-                    const SizedBox(height: AppSizes.categorySectionGap),
-                    _grid(),
-                    const SizedBox(height: AppSizes.categoryFooterGap),
-                    _showMore(),
-                  ],
-                ),
-              ),
-            ),
-            AppFooter(
-              description: data.footerDescription,
-              columns: [
-                for (final column in data.footerColumns)
-                  AppFooterColumn(
-                    title: column.title,
-                    links: [
-                      for (final link in column.links)
-                        AppFooterLink(link, onTap: () {}),
+      body: AppMinWidth(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _topBar(),
+              FilterSidebarLayout(
+                sidebar: _filters(),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSizes.categoryPadding,
+                    AppSizes.categoryPadding,
+                    AppSizes.categoryPadding,
+                    AppSizes.categoryFooterGap,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _pickers(),
+                      const SizedBox(height: AppSizes.categorySectionGap),
+                      _grid(),
+                      const SizedBox(height: AppSizes.categoryFooterGap),
+                      _showMore(),
                     ],
                   ),
-              ],
-              copyright: data.copyright,
-              legalLinks: [
-                for (final link in data.legalLinks)
-                  AppFooterLink(link, onTap: () {}),
-              ],
-            ),
-          ],
+                ),
+              ),
+              AppFooter(
+                description: data.footerDescription,
+                columns: [
+                  for (final column in data.footerColumns)
+                    AppFooterColumn(
+                      title: column.title,
+                      links: [
+                        for (final link in column.links)
+                          AppFooterLink(link, onTap: () {}),
+                      ],
+                    ),
+                ],
+                copyright: data.copyright,
+                legalLinks: [
+                  for (final link in data.legalLinks)
+                    AppFooterLink(link, onTap: () {}),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -199,30 +202,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
     onSwap: () {},
   );
 
-  Widget _grid() {
-    const columns = AppSizes.categoryColumns;
-    final cars = data.cars;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var r = 0; r * columns < cars.length; r++) ...[
-          if (r > 0) const SizedBox(height: AppSizes.categoryGridGap),
-          Row(
-            children: [
-              for (var c = 0; c < columns; c++) ...[
-                if (c > 0) const SizedBox(width: AppSizes.categoryGridGap),
-                Expanded(
-                  child: r * columns + c < cars.length
-                      ? _card(cars[r * columns + c])
-                      : const SizedBox(),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ],
-    );
-  }
+  Widget _grid() => AppResponsiveGrid(
+    maxColumns: AppSizes.categoryColumns,
+    gap: AppSizes.categoryGridGap,
+    children: [for (final car in data.cars) _card(car)],
+  );
 
   Widget _card(CategoryCar car) => CarCard(
     key: Key('category-car-${car.id}'),

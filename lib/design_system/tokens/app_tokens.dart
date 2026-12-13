@@ -197,6 +197,18 @@ abstract final class AppRadius {
 }
 
 /// Medidas fixas de componentes (não são espaçamentos).
+/// Larguras da janela que mudam o layout (ver tokens.json, breakpoints).
+abstract final class AppBreakpoints {
+  /// Limite reservado para o layout compact (mobile), ainda sem frames.
+  static const double mobile = 768;
+
+  /// Abaixo disso a tela web mantém esta largura e rola na horizontal.
+  static const double minimum = 1024;
+
+  /// A partir disso, colunas lado a lado; abaixo, empilhadas.
+  static const double wide = 1280;
+}
+
 abstract final class AppSizes {
   static const double buttonHeightSmall = 28;
   static const double buttonHeightMedium = 36;
@@ -239,6 +251,9 @@ abstract final class AppSizes {
   /// Card de carro: alturas medidas (web 304x388; carrossel mobile 240x286;
   /// lista mobile 327x240). A imagem ocupa o espaço que sobra.
   static const double carCardHeight = 388;
+
+  /// Largura mínima do card vertical na grade (medida na Home web).
+  static const double carCardMinWidth = 304;
   static const double carCardHeightCompact = 286;
   static const double carCardHeightHorizontal = 240;
   static const double carCardFooterGap = AppSpacing.xl;

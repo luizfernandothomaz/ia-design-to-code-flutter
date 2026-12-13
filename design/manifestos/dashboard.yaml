@@ -45,3 +45,4 @@ divergencias_conhecidas:
   - "Busca da top bar ocupa o espaço livre (imagem: ~490 de largura), mesma divergência da Home."
   - "Mapa, fotos dos carros e avatar são recortes provisórios do PNG; o mapa é estático."
   - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."
+  - "Abaixo de 1440: comportamento provisório sem imagem aprovada (grade perde colunas; abaixo de 1280 colunas empilham; abaixo de 1024 rola na horizontal). Ver openspec/changes/layout-responsivo."

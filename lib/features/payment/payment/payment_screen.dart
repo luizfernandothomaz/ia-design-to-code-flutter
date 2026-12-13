@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design_system/components/app_layout/app_layout.dart';
 import '../../../design_system/components/app_avatar/app_avatar.dart';
 import '../../../design_system/components/app_button/app_button.dart';
 import '../../../design_system/components/app_checkbox/app_checkbox.dart';
@@ -39,62 +40,73 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _topBar(),
-            Padding(
-              padding: const EdgeInsets.all(AppSizes.paymentMargin),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: AppSizes.paymentMainFlex,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _billing(),
-                        const SizedBox(height: AppSizes.paymentSectionGap),
-                        _rental(),
-                        const SizedBox(height: AppSizes.paymentSectionGap),
-                        _payment(),
-                        const SizedBox(height: AppSizes.paymentSectionGap),
-                        _confirmation(),
+      body: AppMinWidth(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _topBar(),
+              Padding(
+                padding: const EdgeInsets.all(AppSizes.paymentMargin),
+                child: _content(),
+              ),
+              AppFooter(
+                description: data.footerDescription,
+                columns: [
+                  for (final column in data.footerColumns)
+                    AppFooterColumn(
+                      title: column.title,
+                      links: [
+                        for (final link in column.links)
+                          AppFooterLink(link, onTap: () {}),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: AppSizes.paymentColumnGap),
-                  Expanded(
-                    flex: AppSizes.paymentSummaryFlex,
-                    child: _summary(),
-                  ),
+                ],
+                copyright: data.copyright,
+                legalLinks: [
+                  for (final link in data.legalLinks)
+                    AppFooterLink(link, onTap: () {}),
                 ],
               ),
-            ),
-            AppFooter(
-              description: data.footerDescription,
-              columns: [
-                for (final column in data.footerColumns)
-                  AppFooterColumn(
-                    title: column.title,
-                    links: [
-                      for (final link in column.links)
-                        AppFooterLink(link, onTap: () {}),
-                    ],
-                  ),
-              ],
-              copyright: data.copyright,
-              legalLinks: [
-                for (final link in data.legalLinks)
-                  AppFooterLink(link, onTap: () {}),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
+
+  Widget _forms() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _billing(),
+      const SizedBox(height: AppSizes.paymentSectionGap),
+      _rental(),
+      const SizedBox(height: AppSizes.paymentSectionGap),
+      _payment(),
+      const SizedBox(height: AppSizes.paymentSectionGap),
+      _confirmation(),
+    ],
+  );
+
+  /// Formulário e resumo lado a lado; abaixo de [AppBreakpoints.wide], o
+  /// resumo vai para cima (mesma ordem do recorte mobile da Payment).
+  Widget _content() => !AppLayout.isWide(context)
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _summary(),
+            const SizedBox(height: AppSizes.paymentSectionGap),
+            _forms(),
+          ],
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: AppSizes.paymentMainFlex, child: _forms()),
+            const SizedBox(width: AppSizes.paymentColumnGap),
+            Expanded(flex: AppSizes.paymentSummaryFlex, child: _summary()),
+          ],
+        );
 
   Widget _topBar() => AppTopBar(
     actions: [
