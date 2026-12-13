@@ -1,0 +1,47 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: dashboard
+modulo: dashboard
+imagens:
+  padrao: "design/telas/car-rent-web/HF - Dashboard Admin Car Rent (1).png"
+  estados: {}
+design:
+  designer: ""                      # a definir: dono da tela no Figma
+  figma_link: ""
+  versao_aprovada_em: "2026-12-13"
+codigo:
+  tela: lib/features/dashboard/dashboard/dashboard_screen.dart
+  mock: lib/features/dashboard/dashboard/dashboard_mock.dart
+  assets_mock: assets/mock/dashboard/
+  rota: /dashboard
+  componentes_usados:
+    - lib/design_system/components/app_top_bar/app_top_bar.dart
+    - lib/design_system/components/app_search_field/app_search_field.dart
+    - lib/design_system/components/app_icon_button/app_icon_button.dart
+    - lib/design_system/components/app_avatar/app_avatar.dart
+    - lib/design_system/components/side_nav/app_side_nav.dart
+    - lib/design_system/components/theme_toggle/app_theme_toggle.dart
+    - lib/design_system/components/rental_details_card/rental_details_card.dart
+    - lib/design_system/components/card_title_bar/card_title_bar.dart
+    - lib/design_system/components/app_radio/app_radio.dart
+    - lib/design_system/components/inline_select/inline_select.dart
+    - lib/design_system/components/app_divider/app_divider.dart
+    - lib/design_system/components/price_row/price_row.dart
+    - lib/design_system/components/app_card/app_card.dart
+    - lib/design_system/components/app_icon/app_icon.dart
+    - lib/design_system/components/donut_chart/donut_chart.dart
+    - lib/design_system/components/app_link/app_link.dart
+    - lib/design_system/components/transaction_item/transaction_item.dart
+testes:
+  widget: test/features/dashboard/dashboard/dashboard_screen_test.dart
+  golden: test/features/dashboard/dashboard/dashboard_screen_golden_test.dart
+openspec:
+  change: openspec/changes/tela-dashboard/proposal.md
+divergencias_conhecidas:
+  - "Cores do donut mapeadas para a paleta info (800, 700, 500, 300, 200); na imagem: #0B466C, #1972AC, #2599E5, #74B9ED, #B4D8F5 (decisão 2026-12-13). O primeiro tom fica mais azul e menos petróleo."
+  - "Colunas iguais (imagem: 534 e 524)."
+  - "Alternador de tema com 36 de altura (imagem: 34)."
+  - "Espaços medidos de ~18, ~28 e ~37 arredondados para md, xl e xxl (títulos dos cards → conteúdo, grupos, divisória)."
+  - "Divisórias verticais entre Locations/Date/Time em colunas iguais (imagem: 150, 181 e 153)."
+  - "Busca da top bar ocupa o espaço livre (imagem: ~490 de largura), mesma divergência da Home."
+  - "Mapa, fotos dos carros e avatar são recortes provisórios do PNG; o mapa é estático."
+  - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."

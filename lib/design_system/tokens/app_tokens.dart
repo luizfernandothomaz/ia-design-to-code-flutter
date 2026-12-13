@@ -105,6 +105,15 @@ abstract final class AppColors {
 
   static const favorite = AppPalette.error500;
   static const rating = AppPalette.warning500;
+
+  /// Séries de gráfico (donut da Dashboard), da mais escura à mais clara.
+  static const chartSeries = [
+    AppPalette.info800,
+    AppPalette.info700,
+    AppPalette.info500,
+    AppPalette.info300,
+    AppPalette.info200,
+  ];
 }
 
 abstract final class AppFontWeights {
@@ -389,4 +398,54 @@ abstract final class AppSizes {
   static const double paymentSectionGap = AppSpacing.xxl;
   static const double paymentMethodGap = AppSpacing.xl;
   static const double paymentButtonGap = AppSpacing.xxl;
+
+  // Menu lateral (Dashboard Admin web).
+  static const double sideNavWidth = 286;
+  static const double sideNavPaddingHorizontal = AppSpacing.md;
+  static const double sideNavPaddingTop = AppSpacing.xxxl;
+  static const double sideNavPaddingBottom = AppSpacing.xxl;
+  static const double sideNavItemHeight = 56;
+  static const double sideNavItemPadding = AppSpacing.md;
+  static const double sideNavIconGap = AppSpacing.sm;
+  static const double sideNavItemGap = AppSpacing.xxs;
+  static const double sideNavTitleGap = AppSpacing.xl;
+  static const double sideNavSectionGap = AppSpacing.xxxl;
+
+  // Alternador de tema (sol/lua).
+  static const double themeToggleKnobSize = 28;
+  static const double themeTogglePadding = AppSpacing.xxs;
+
+  // Gráfico donut.
+  static const double donutSize = 220;
+  static const double donutThickness = 22;
+  static const double donutSegmentGap = AppSpacing.xs;
+  static const double chartLegendDotSize = 12;
+  static const double chartLegendDotGap = AppSpacing.md;
+  static const double donutLegendGap = AppSpacing.xl;
+
+  // Linha de transação.
+  static const double transactionPhotoWidth = 120;
+  static const double transactionPhotoGap = AppSpacing.xl;
+  static const double transactionPaddingVertical = AppSpacing.xl;
+  static const double transactionTextGap = AppSpacing.xs;
+
+  // Card de detalhes do aluguel (Dashboard).
+  static const double rentalDetailsMapHeight = 272;
+  static const double rentalDetailsPhotoHeight = 72;
+  static const double rentalDetailsTitleGap = AppSpacing.lg;
+  static const double rentalDetailsMapGap = AppSpacing.xxl;
+  static const double rentalDetailsPhotoGap = AppSpacing.xl;
+  static const double rentalDetailsNameGap = AppSpacing.xs;
+  static const double rentalDetailsCarGap = AppSpacing.xxl;
+  static const double rentalDetailsRadioGap = AppSpacing.md;
+  static const double rentalDetailsGroupGap = AppSpacing.xl;
+  static const double rentalDetailsDividerGap = AppSpacing.xxl;
+  static const double inlineSelectColumnGap = AppSpacing.xl;
+  static const double inlineSelectValueGap = AppSpacing.xs;
+
+  // Página Dashboard Admin web.
+  static const double dashboardMargin = AppSpacing.xxl;
+  static const double dashboardColumnGap = AppSpacing.xxl;
+  static const double dashboardCardGap = AppSpacing.xxl;
+  static const double dashboardTitleGap = AppSpacing.xl;
 }

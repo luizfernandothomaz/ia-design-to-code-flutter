@@ -28,3 +28,15 @@ const mockReviewer2 = ExactAssetImage(
   scale: 2,
 );
 const mockPaymentCar = ExactAssetImage('assets/mock/payment/car.png', scale: 2);
+const mockDashboardMap = ExactAssetImage(
+  'assets/mock/dashboard/map.png',
+  scale: 2,
+);
+const mockDashboardCar = ExactAssetImage(
+  'assets/mock/dashboard/car.png',
+  scale: 2,
+);
+const mockTransaction1 = ExactAssetImage(
+  'assets/mock/dashboard/transaction_1.png',
+  scale: 2,
+);

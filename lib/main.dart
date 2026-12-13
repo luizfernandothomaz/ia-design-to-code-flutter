@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'design_system/app_theme.dart';
 import 'features/category/category/category_mock.dart';
 import 'features/category/category/category_screen.dart';
+import 'features/dashboard/dashboard/dashboard_mock.dart';
+import 'features/dashboard/dashboard/dashboard_screen.dart';
 import 'features/detail/detail/detail_mock.dart';
 import 'features/detail/detail/detail_screen.dart';
 import 'features/home/home/home_mock.dart';
@@ -16,7 +18,7 @@ void main() {
 
 /// App do Car Rent. Nesta fase cada tela abre por rota, com dados mock
 /// (no navegador: `/#/` = Home, `/#/category` = Category, `/#/detail` =
-/// Detail, `/#/payment` = Payment). Ainda não há
+/// Detail, `/#/payment` = Payment, `/#/dashboard` = Dashboard Admin). Ainda não há
 /// navegação entre as telas.
 class MorentApp extends StatelessWidget {
   const MorentApp({super.key});
@@ -25,6 +27,7 @@ class MorentApp extends StatelessWidget {
   static const categoryRoute = '/category';
   static const detailRoute = '/detail';
   static const paymentRoute = '/payment';
+  static const dashboardRoute = '/dashboard';
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +41,7 @@ class MorentApp extends StatelessWidget {
         categoryRoute: (_) => CategoryScreen(data: categoryMock),
         detailRoute: (_) => DetailScreen(data: detailMock),
         paymentRoute: (_) => PaymentScreen(data: paymentMock),
+        dashboardRoute: (_) => DashboardScreen(data: dashboardMock),
       },
     );
   }

@@ -13,19 +13,25 @@ class AppLink extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.tone = AppLinkTone.primary,
+    this.small = false,
   });
 
   final String label;
   final VoidCallback? onTap;
   final AppLinkTone tone;
 
+  /// Texto em caption (12) em vez de body (ex.: "View All" da Dashboard).
+  final bool small;
+
+  AppTextStyleSet get _set => small ? AppTextStyles.caption : AppTextStyles.body;
+
   TextStyle get style => switch (tone) {
         AppLinkTone.primary =>
-          AppTextStyles.body.semibold.copyWith(color: AppColors.primary),
+          _set.semibold.copyWith(color: AppColors.primary),
         AppLinkTone.muted =>
-          AppTextStyles.body.medium.copyWith(color: AppColors.textMuted),
+          _set.medium.copyWith(color: AppColors.textMuted),
         AppLinkTone.strong =>
-          AppTextStyles.body.semibold.copyWith(color: AppColors.textPrimary),
+          _set.semibold.copyWith(color: AppColors.textPrimary),
       };
 
   @override

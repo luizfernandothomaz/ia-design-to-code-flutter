@@ -396,6 +396,56 @@ void main() {
     expect(AppSizes.paymentSectionGap, esp[paginaPag['gapSecoes']]);
     expect(AppSizes.paymentMethodGap, esp[paginaPag['gapMetodos']]);
     expect(AppSizes.paymentButtonGap, esp[paginaPag['gapBotao']]);
+    final menu = comp['menuLateral'] as Map<String, dynamic>;
+    expect(AppSizes.sideNavWidth, menu['largura']);
+    expect(AppSizes.sideNavPaddingHorizontal, esp[menu['paddingHorizontal']]);
+    expect(AppSizes.sideNavPaddingTop, esp[menu['paddingTopo']]);
+    expect(AppSizes.sideNavPaddingBottom, esp[menu['paddingBase']]);
+    expect(AppSizes.sideNavItemHeight, menu['alturaItem']);
+    expect(AppSizes.sideNavItemPadding, esp[menu['paddingItem']]);
+    expect(AppSizes.sideNavIconGap, esp[menu['gapIconeRotulo']]);
+    expect(AppSizes.sideNavItemGap, esp[menu['gapItens']]);
+    expect(AppSizes.sideNavTitleGap, esp[menu['gapTituloItens']]);
+    expect(AppSizes.sideNavSectionGap, esp[menu['gapSecoes']]);
+    final toggle = comp['alternadorTema'] as Map<String, dynamic>;
+    expect(AppSizes.themeToggleKnobSize, toggle['tamanhoBotao']);
+    expect(AppSizes.themeTogglePadding, esp[toggle['padding']]);
+    final donut = comp['graficoDonut'] as Map<String, dynamic>;
+    expect(AppSizes.donutSize, donut['tamanho']);
+    expect(AppSizes.donutThickness, donut['espessura']);
+    expect(AppSizes.donutSegmentGap, esp[donut['gapSegmentos']]);
+    expect(AppColors.chartSeries, [
+      for (final ref in donut['cores'] as List) resolve(ref as String),
+    ]);
+    expect(AppSizes.chartLegendDotSize, donut['tamanhoPontoLegenda']);
+    expect(AppSizes.chartLegendDotGap, esp[donut['gapPontoLegenda']]);
+    expect(AppSizes.donutLegendGap, esp[donut['gapGraficoLegenda']]);
+    final transacao = comp['transacao'] as Map<String, dynamic>;
+    expect(AppSizes.transactionPhotoWidth, transacao['larguraFoto']);
+    expect(AppSizes.transactionPhotoGap, esp[transacao['gapFotoTexto']]);
+    expect(
+      AppSizes.transactionPaddingVertical,
+      esp[transacao['paddingVertical']],
+    );
+    expect(AppSizes.transactionTextGap, esp[transacao['gapLinhasTexto']]);
+    final detalhes = comp['detalhesAluguel'] as Map<String, dynamic>;
+    expect(AppSizes.rentalDetailsMapHeight, detalhes['alturaMapa']);
+    expect(AppSizes.rentalDetailsPhotoHeight, detalhes['alturaFoto']);
+    expect(AppSizes.rentalDetailsTitleGap, esp[detalhes['gapTituloMapa']]);
+    expect(AppSizes.rentalDetailsMapGap, esp[detalhes['gapMapaCarro']]);
+    expect(AppSizes.rentalDetailsPhotoGap, esp[detalhes['gapFotoNome']]);
+    expect(AppSizes.rentalDetailsNameGap, esp[detalhes['gapNomeTipo']]);
+    expect(AppSizes.rentalDetailsCarGap, esp[detalhes['gapCarroGrupos']]);
+    expect(AppSizes.rentalDetailsRadioGap, esp[detalhes['gapRadioCampos']]);
+    expect(AppSizes.rentalDetailsGroupGap, esp[detalhes['gapGrupos']]);
+    expect(AppSizes.rentalDetailsDividerGap, esp[detalhes['gapDivisor']]);
+    expect(AppSizes.inlineSelectColumnGap, esp[detalhes['gapColunas']]);
+    expect(AppSizes.inlineSelectValueGap, esp[detalhes['gapCampoValor']]);
+    final paginaDash = comp['paginaDashboard'] as Map<String, dynamic>;
+    expect(AppSizes.dashboardMargin, esp[paginaDash['margem']]);
+    expect(AppSizes.dashboardColumnGap, esp[paginaDash['gapColunas']]);
+    expect(AppSizes.dashboardCardGap, esp[paginaDash['gapCards']]);
+    expect(AppSizes.dashboardTitleGap, esp[paginaDash['gapTituloConteudo']]);
   });
 
   test('tema usa os tokens', () {
