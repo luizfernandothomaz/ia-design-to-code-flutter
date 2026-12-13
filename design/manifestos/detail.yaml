@@ -44,3 +44,4 @@ divergencias_conhecidas:
   - "Volante (spec Manual) ainda não existe na biblioteca: setting-2 no lugar nos 6 cards."
   - "Filtros e rodapé: mesmas divergências da Category e da Home."
   - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."
+  - "Abaixo de 1440: comportamento provisório sem imagem aprovada (grade perde colunas; abaixo de 1280 colunas empilham; abaixo de 1024 rola na horizontal). Ver openspec/changes/layout-responsivo."

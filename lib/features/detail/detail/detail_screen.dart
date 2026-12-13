@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design_system/components/app_layout/app_layout.dart';
 import '../../../design_system/components/app_avatar/app_avatar.dart';
 import '../../../design_system/components/app_footer/app_footer.dart';
 import '../../../design_system/components/app_icon_button/app_icon_button.dart';
@@ -48,69 +49,71 @@ class _DetailScreenState extends State<DetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _topBar(),
-            FilterSidebarLayout(
-              sidebar: _filters(),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSizes.categoryPadding),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _hero(),
-                    const SizedBox(height: AppSizes.detailSectionGap),
-                    ReviewList(
-                      key: const Key('detail-reviews'),
-                      title: data.reviewsTitle,
-                      count: data.reviewsCount,
-                      showAllLabel: data.showAllLabel,
-                      onShowAll: () {},
-                      reviews: [
-                        for (final r in data.reviews)
-                          ReviewItem(
-                            avatar: r.avatar,
-                            name: r.name,
-                            role: r.role,
-                            date: r.date,
-                            rating: r.rating,
-                            text: r.text,
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSizes.detailTitleGapBefore),
-                    _sectionTitle('recent', data.recentTitle),
-                    const SizedBox(height: AppSizes.detailTitleGapAfter),
-                    _grid(data.recentCars),
-                    const SizedBox(height: AppSizes.detailTitleGapBefore),
-                    _sectionTitle('recommendation', data.recommendationTitle),
-                    const SizedBox(height: AppSizes.detailTitleGapAfter),
-                    _grid(data.recommendedCars),
-                  ],
-                ),
-              ),
-            ),
-            AppFooter(
-              description: data.footerDescription,
-              columns: [
-                for (final column in data.footerColumns)
-                  AppFooterColumn(
-                    title: column.title,
-                    links: [
-                      for (final link in column.links)
-                        AppFooterLink(link, onTap: () {}),
+      body: AppMinWidth(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _topBar(),
+              FilterSidebarLayout(
+                sidebar: _filters(),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSizes.categoryPadding),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _hero(),
+                      const SizedBox(height: AppSizes.detailSectionGap),
+                      ReviewList(
+                        key: const Key('detail-reviews'),
+                        title: data.reviewsTitle,
+                        count: data.reviewsCount,
+                        showAllLabel: data.showAllLabel,
+                        onShowAll: () {},
+                        reviews: [
+                          for (final r in data.reviews)
+                            ReviewItem(
+                              avatar: r.avatar,
+                              name: r.name,
+                              role: r.role,
+                              date: r.date,
+                              rating: r.rating,
+                              text: r.text,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSizes.detailTitleGapBefore),
+                      _sectionTitle('recent', data.recentTitle),
+                      const SizedBox(height: AppSizes.detailTitleGapAfter),
+                      _grid(data.recentCars),
+                      const SizedBox(height: AppSizes.detailTitleGapBefore),
+                      _sectionTitle('recommendation', data.recommendationTitle),
+                      const SizedBox(height: AppSizes.detailTitleGapAfter),
+                      _grid(data.recommendedCars),
                     ],
                   ),
-              ],
-              copyright: data.copyright,
-              legalLinks: [
-                for (final link in data.legalLinks)
-                  AppFooterLink(link, onTap: () {}),
-              ],
-            ),
-          ],
+                ),
+              ),
+              AppFooter(
+                description: data.footerDescription,
+                columns: [
+                  for (final column in data.footerColumns)
+                    AppFooterColumn(
+                      title: column.title,
+                      links: [
+                        for (final link in column.links)
+                          AppFooterLink(link, onTap: () {}),
+                      ],
+                    ),
+                ],
+                copyright: data.copyright,
+                legalLinks: [
+                  for (final link in data.legalLinks)
+                    AppFooterLink(link, onTap: () {}),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -199,57 +202,71 @@ class _DetailScreenState extends State<DetailScreen> {
     ],
   );
 
-  Widget _hero() => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Expanded(
-        child: CarGallery(
-          key: const Key('detail-gallery'),
-          selectedIndex: _photo,
-          onSelected: (i) => setState(() => _photo = i),
-          items: [
-            for (var i = 0; i < data.photos.length; i++)
-              CarGalleryItem(
-                semanticLabel: 'Photo ${i + 1}',
-                main: i == 0
-                    ? PromoBanner(
-                        title: data.bannerTitle,
-                        text: data.bannerText,
-                        image: Image(image: data.bannerImage),
-                        tone: PromoBannerTone.primary,
-                        expand: true,
-                      )
-                    : Image(image: data.photos[i], fit: BoxFit.cover),
-                thumbnail: Image(image: data.photos[i], fit: BoxFit.cover),
-              ),
-          ],
+  /// Galeria e painel lado a lado; abaixo de [AppBreakpoints.wide],
+  /// empilhados.
+  Widget _hero() {
+    final gallery = _gallery();
+    final panel = _panel();
+    if (!AppLayout.isWide(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          gallery,
+          const SizedBox(height: AppSizes.detailSectionGap),
+          panel,
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: gallery),
+        const SizedBox(width: AppSizes.detailSectionGap),
+        Expanded(child: panel),
+      ],
+    );
+  }
+
+  Widget _gallery() => CarGallery(
+    key: const Key('detail-gallery'),
+    selectedIndex: _photo,
+    onSelected: (i) => setState(() => _photo = i),
+    items: [
+      for (var i = 0; i < data.photos.length; i++)
+        CarGalleryItem(
+          semanticLabel: 'Photo ${i + 1}',
+          main: i == 0
+              ? PromoBanner(
+                  title: data.bannerTitle,
+                  text: data.bannerText,
+                  image: Image(image: data.bannerImage),
+                  tone: PromoBannerTone.primary,
+                  expand: true,
+                )
+              : Image(image: data.photos[i], fit: BoxFit.cover),
+          thumbnail: Image(image: data.photos[i], fit: BoxFit.cover),
         ),
-      ),
-      const SizedBox(width: AppSizes.detailSectionGap),
-      Expanded(
-        child: SizedBox(
-          height: CarGallery.height,
-          child: CarDetailPanel(
-            key: const Key('detail-panel'),
-            name: data.carName,
-            rating: data.rating,
-            reviewsLabel: data.reviewsLabel,
-            description: data.description,
-            specs: [
-              for (final s in data.specs) CarDetailSpec(s.label, s.value),
-            ],
-            price: data.price,
-            oldPrice: data.oldPrice,
-            period: data.pricePeriod,
-            isFavorite: _favorite,
-            onFavoriteChanged: (v) => setState(() => _favorite = v),
-            actionLabel: data.rentLabel,
-            actionKey: const Key('detail-rent'),
-            onAction: () {},
-          ),
-        ),
-      ),
     ],
+  );
+
+  Widget _panel() => SizedBox(
+    height: CarGallery.height,
+    child: CarDetailPanel(
+      key: const Key('detail-panel'),
+      name: data.carName,
+      rating: data.rating,
+      reviewsLabel: data.reviewsLabel,
+      description: data.description,
+      specs: [for (final s in data.specs) CarDetailSpec(s.label, s.value)],
+      price: data.price,
+      oldPrice: data.oldPrice,
+      period: data.pricePeriod,
+      isFavorite: _favorite,
+      onFavoriteChanged: (v) => setState(() => _favorite = v),
+      actionLabel: data.rentLabel,
+      actionKey: const Key('detail-rent'),
+      onAction: () {},
+    ),
   );
 
   Widget _sectionTitle(String id, String title) => Padding(
@@ -276,13 +293,10 @@ class _DetailScreenState extends State<DetailScreen> {
     ),
   );
 
-  Widget _grid(List<DetailCar> cars) => Row(
-    children: [
-      for (var c = 0; c < AppSizes.detailColumns; c++) ...[
-        if (c > 0) const SizedBox(width: AppSizes.categoryGridGap),
-        Expanded(child: c < cars.length ? _card(cars[c]) : const SizedBox()),
-      ],
-    ],
+  Widget _grid(List<DetailCar> cars) => AppResponsiveGrid(
+    maxColumns: AppSizes.detailColumns,
+    gap: AppSizes.categoryGridGap,
+    children: [for (final car in cars) _card(car)],
   );
 
   Widget _card(DetailCar car) => CarCard(
