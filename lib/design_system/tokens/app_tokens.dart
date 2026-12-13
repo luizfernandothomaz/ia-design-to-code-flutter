@@ -92,6 +92,7 @@ abstract final class AppColors {
   static const border = AppPalette.secondary300;
   static const borderHover = AppPalette.secondary400;
   static const borderSubtle = AppPalette.primary100;
+  static const divider = AppPalette.secondary100;
   static const focusRing = AppPalette.primary100;
 
   static const success = AppPalette.success500;
@@ -232,4 +233,14 @@ abstract final class AppSizes {
   static const double ratingStarGap = AppSpacing.xxs;
 
   static const double pricePeriodGap = AppSpacing.xxs;
+
+  /// Tile de método de pagamento (fechado web = altura do campo).
+  static const double paymentTileHeight = inputHeight;
+  static const double paymentTilePadding = AppSpacing.xl;
+  static const double paymentTilePaddingCompact = AppSpacing.md;
+  static const double paymentTileRadioGap = AppSpacing.xs;
+  static const double paymentTileContentGap = AppSpacing.xxl;
+  static const double paymentTileContentGapCompact = AppSpacing.lg;
+
+  static const double dividerThickness = 1;
 }
