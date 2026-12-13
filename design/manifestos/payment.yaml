@@ -33,6 +33,9 @@ codigo:
     - lib/design_system/components/price_row/price_row.dart
     - lib/design_system/components/app_promo_code_field/app_promo_code_field.dart
     - lib/design_system/components/app_footer/app_footer.dart
+navegacao:
+  - "logo → /"
+  - ""Rent Now" ainda sem destino (não há tela de confirmação)"
 testes:
   widget: test/features/payment/payment/payment_screen_test.dart
   golden: test/features/payment/payment/payment_screen_golden_test.dart

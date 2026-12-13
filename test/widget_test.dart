@@ -1,4 +1,5 @@
 import 'package:design_to_code/design_system/app_theme.dart';
+import 'package:design_to_code/design_system/components/app_logo/app_logo.dart';
 import 'package:design_to_code/features/category/category/category_screen.dart';
 import 'package:design_to_code/features/dashboard/dashboard/dashboard_screen.dart';
 import 'package:design_to_code/features/detail/detail/detail_screen.dart';
@@ -66,5 +67,42 @@ void main() {
         .pushReplacementNamed(MorentApp.dashboardRoute);
     await tester.pumpAndSettle();
     expect(find.byType(DashboardScreen), findsOneWidget);
+  });
+
+  testWidgets('fluxo: Home → Detail → Payment → logo volta à Home', (
+    tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(1440, 3000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MorentApp());
+
+    final rent = find.text('Rent Now').first;
+    await tester.ensureVisible(rent);
+    await tester.tap(rent);
+    await tester.pumpAndSettle();
+    expect(find.byType(DetailScreen), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('detail-rent')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PaymentScreen), findsOneWidget);
+
+    await tester.tap(find.byType(AppLogo).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(PaymentScreen), findsNothing);
+    expect(
+      Navigator.of(tester.element(find.byType(HomeScreen))).canPop(),
+      isFalse,
+    );
+  });
+
+  testWidgets('fluxo: Home View All → Category', (tester) async {
+    _janela(tester);
+    await tester.pumpWidget(const MorentApp());
+    await tester.tap(find.byKey(const Key('home-view-all')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CategoryScreen), findsOneWidget);
   });
 }

@@ -4,7 +4,10 @@ import '../../tokens/app_tokens.dart';
 
 /// Logo MORENT (texto h3 bold em primary).
 class AppLogo extends StatelessWidget {
-  const AppLogo({super.key});
+  const AppLogo({super.key, this.onTap});
+
+  /// Normalmente abre a Home. null = só texto.
+  final VoidCallback? onTap;
 
   static const text = 'MORENT';
 
@@ -12,11 +15,23 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final label_ = Text(text, style: style);
     return Semantics(
-      header: true,
+      header: onTap == null,
+      link: onTap != null,
       label: text,
+      onTap: onTap,
       excludeSemantics: true,
-      child: Text(text, style: style),
+      child: onTap == null
+          ? label_
+          : GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: label_,
+              ),
+            ),
     );
   }
 }

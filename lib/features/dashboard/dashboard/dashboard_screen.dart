@@ -24,7 +24,10 @@ import 'dashboard_mock.dart';
 /// gráfico dos carros mais alugados e transações recentes. Recebe os dados
 /// por parâmetro (mock nesta fase).
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key, required this.data});
+  const DashboardScreen({super.key, required this.data, this.onLogo});
+
+  /// Toque no logo (Home).
+  final VoidCallback? onLogo;
 
   final DashboardData data;
 
@@ -109,6 +112,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         );
 
   Widget _topBar() => AppTopBar(
+    onLogoTap: widget.onLogo,
     search: AppSearchField(
       key: const Key('dashboard-search'),
       hint: data.searchHint,

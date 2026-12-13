@@ -17,7 +17,22 @@ import 'home_mock.dart';
 
 /// Home web (1440). Recebe os dados por parâmetro (mock nesta fase).
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.data});
+  const HomeScreen({
+    super.key,
+    required this.data,
+    this.onLogo,
+    this.onOpenCar,
+    this.onOpenCategory,
+  });
+
+  /// Toque no logo (Home).
+  final VoidCallback? onLogo;
+
+  /// "Rent Now" de um card: id do carro (Detail).
+  final ValueChanged<String>? onOpenCar;
+
+  /// "View All", "Show more car" e banners (Category).
+  final VoidCallback? onOpenCategory;
 
   final HomeData data;
 
@@ -67,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       trailing: AppLink(
                         key: const Key('home-view-all'),
                         label: data.viewAllLabel,
-                        onTap: () {},
+                        onTap: () => widget.onOpenCategory?.call(),
                       ),
                     ),
                     const SizedBox(height: AppSizes.pageTitleGapAfter),
@@ -108,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _topBar() => AppTopBar(
+    onLogoTap: widget.onLogo,
     search: AppSearchField(
       key: const Key('home-search'),
       hint: data.searchHint,
@@ -155,7 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: data.banners[i].title,
             text: data.banners[i].text,
             actionLabel: data.banners[i].actionLabel,
-            onAction: () {},
+            onAction: () => widget.onOpenCategory?.call(),
             image: Image(image: data.banners[i].image),
             tone: i.isEven ? PromoBannerTone.info : PromoBannerTone.primary,
           ),
@@ -226,7 +242,7 @@ class _HomeScreenState extends State<HomeScreen> {
     isFavorite: _favorites[car.id]!,
     onFavoriteChanged: (v) => setState(() => _favorites[car.id] = v),
     actionLabel: data.rentLabel,
-    onAction: () {},
+    onAction: () => widget.onOpenCar?.call(car.id),
   );
 
   Widget _showMore() => Row(
@@ -236,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
         key: const Key('home-show-more'),
         label: data.showMoreLabel,
         size: AppButtonSize.card,
-        onPressed: () {},
+        onPressed: () => widget.onOpenCategory?.call(),
       ),
       Expanded(
         child: Align(

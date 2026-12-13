@@ -23,4 +23,20 @@ void main() {
     );
     handle.dispose();
   });
+
+  testWidgets('com onTap: toque chama e semântica de link', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(child: AppLogo(onTap: () => taps++)),
+      ),
+    );
+    await tester.tap(find.byType(AppLogo));
+    expect(taps, 1);
+    expect(
+      tester.getSemantics(find.byType(AppLogo)),
+      matchesSemantics(label: 'MORENT', isLink: true, hasTapAction: true),
+    );
+  });
 }
