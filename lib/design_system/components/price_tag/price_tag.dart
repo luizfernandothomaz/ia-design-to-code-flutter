@@ -14,6 +14,7 @@ class PriceTag extends StatelessWidget {
     required this.period,
     this.oldPrice,
     this.density = AppDensity.regular,
+    this.large = false,
   });
 
   /// Ex.: `$80.00` (a barra é desenhada pelo componente).
@@ -26,12 +27,17 @@ class PriceTag extends StatelessWidget {
   final String? oldPrice;
   final AppDensity density;
 
+  /// Preço em destaque (painel do carro da Detail): h4 e período em body.
+  final bool large;
+
   TextStyle get priceStyle => switch (density) {
+    _ when large => AppTextStyles.h4.bold,
     AppDensity.regular => AppTextStyles.h5.bold,
     AppDensity.compact => AppTextStyles.body.bold,
   }.copyWith(color: AppColors.textPrimary);
 
   TextStyle get periodStyle => switch (density) {
+    _ when large => AppTextStyles.body.bold,
     AppDensity.regular => AppTextStyles.bodySmall.bold,
     AppDensity.compact => AppTextStyles.caption.bold,
   }.copyWith(color: AppColors.textSecondary);

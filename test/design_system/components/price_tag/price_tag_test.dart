@@ -60,4 +60,30 @@ void main() {
       AppSizes.pricePeriodGap,
     );
   });
+
+  testWidgets('large: preço h4 bold, período e antigo em body bold', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        const PriceTag(
+          price: r'\$80.00',
+          period: 'days',
+          oldPrice: r'\$100.00',
+          large: true,
+        ),
+      ),
+    );
+    final preco = tester.widget<Text>(find.text(r'\$80.00/')).style!;
+    expect(preco.fontSize, AppTextStyles.h4.fontSize);
+    expect(preco.fontWeight, AppFontWeights.bold);
+    expect(
+      tester.widget<Text>(find.text('days')).style!.fontSize,
+      AppTextStyles.body.fontSize,
+    );
+    expect(
+      tester.widget<Text>(find.text(r'\$100.00')).style!.fontSize,
+      AppTextStyles.body.fontSize,
+    );
+  });
 }

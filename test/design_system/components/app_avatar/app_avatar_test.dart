@@ -38,4 +38,20 @@ void main() {
     );
     handle.dispose();
   });
+
+  testWidgets('tamanho grande: 56', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        const AppAvatar(
+          image: mockAvatar,
+          semanticLabel: 'Alex',
+          size: AppSizes.avatarSizeLarge,
+        ),
+      ),
+    );
+    expect(
+      tester.getSize(find.byType(AppAvatar)),
+      const Size.square(AppSizes.avatarSizeLarge),
+    );
+  });
 }

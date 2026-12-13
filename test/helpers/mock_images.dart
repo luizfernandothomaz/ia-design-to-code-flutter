@@ -10,3 +10,20 @@ const mockBannerCar2 = ExactAssetImage(
   'assets/mock/home/banner_nissan_gtr.png',
   scale: 2,
 );
+
+/// Imagens mock da Detail (assets/mock/detail, 2x).
+const mockHeroCar = ExactAssetImage(
+  'assets/mock/detail/hero_car.png',
+  scale: 2,
+);
+const mockThumb1 = ExactAssetImage('assets/mock/detail/thumb_1.png', scale: 2);
+const mockThumb2 = ExactAssetImage('assets/mock/detail/thumb_2.png', scale: 2);
+const mockThumb3 = ExactAssetImage('assets/mock/detail/thumb_3.png', scale: 2);
+const mockReviewer1 = ExactAssetImage(
+  'assets/mock/detail/reviewer_1.png',
+  scale: 2,
+);
+const mockReviewer2 = ExactAssetImage(
+  'assets/mock/detail/reviewer_2.png',
+  scale: 2,
+);

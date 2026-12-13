@@ -1,0 +1,46 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: detail
+modulo: detail
+imagens:
+  padrao: "design/telas/car-rent-web/HF - Detail Car Rent.png"
+  estados: {}
+design:
+  designer: ""                      # a definir: dono da tela no Figma
+  figma_link: ""
+  versao_aprovada_em: "2026-12-13"
+codigo:
+  tela: lib/features/detail/detail/detail_screen.dart
+  mock: lib/features/detail/detail/detail_mock.dart
+  assets_mock: assets/mock/detail/
+  rota: /detail
+  componentes_usados:
+    - lib/design_system/components/app_top_bar/app_top_bar.dart
+    - lib/design_system/components/filter_sidebar/filter_sidebar.dart
+    - lib/design_system/components/app_slider/app_slider.dart
+    - lib/design_system/components/car_gallery/car_gallery.dart
+    - lib/design_system/components/promo_banner/promo_banner.dart
+    - lib/design_system/components/car_detail_panel/car_detail_panel.dart
+    - lib/design_system/components/price_tag/price_tag.dart
+    - lib/design_system/components/star_rating/star_rating.dart
+    - lib/design_system/components/favorite_button/favorite_button.dart
+    - lib/design_system/components/review_list/review_list.dart
+    - lib/design_system/components/app_count_badge/app_count_badge.dart
+    - lib/design_system/components/app_avatar/app_avatar.dart
+    - lib/design_system/components/app_link/app_link.dart
+    - lib/design_system/components/car_card/car_card.dart
+    - lib/design_system/components/app_footer/app_footer.dart
+testes:
+  widget: test/features/detail/detail/detail_screen_test.dart
+  golden: test/features/detail/detail/detail_screen_golden_test.dart
+openspec:
+  change: openspec/changes/tela-detail/proposal.md
+divergencias_conhecidas:
+  - "Descrição do carro em h5 e texto das reviews em bodySmall, com altura de linha 1,4 (imagem: 2,0). O card de reviews fica ~50 pt mais baixo e tudo abaixo dele sobe."
+  - "Descrição quebra em 4 linhas (imagem: 3): a fonte sai ~4% mais larga."
+  - "Preço do painel em h4 24 (imagem: 28); botão Rent Now large 52 × ~123 (imagem: 56 × 140)."
+  - "Padrão decorativo do banner e das miniaturas não exportado: o banner é liso primary; as miniaturas são recortes do PNG."
+  - "Fotos grandes das miniaturas 2 e 3 não existem: o mock amplia o recorte da miniatura."
+  - "Títulos de seção: antes 40 (imagem: ~43), depois 24 (imagem: ~27)."
+  - "Volante (spec Manual) ainda não existe na biblioteca: setting-2 no lugar nos 6 cards."
+  - "Filtros e rodapé: mesmas divergências da Category e da Home."
+  - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."

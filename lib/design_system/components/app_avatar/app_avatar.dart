@@ -9,11 +9,16 @@ class AppAvatar extends StatelessWidget {
     required this.image,
     required this.semanticLabel,
     this.onTap,
+    this.size = AppSizes.avatarSize,
   });
 
   final ImageProvider image;
   final String semanticLabel;
   final VoidCallback? onTap;
+
+  /// [AppSizes.avatarSize] (barra do topo) ou [AppSizes.avatarSizeLarge]
+  /// (reviews).
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +33,8 @@ class AppAvatar extends StatelessWidget {
         child: ClipOval(
           child: Image(
             image: image,
-            width: AppSizes.avatarSize,
-            height: AppSizes.avatarSize,
+            width: size,
+            height: size,
             fit: BoxFit.cover,
           ),
         ),
