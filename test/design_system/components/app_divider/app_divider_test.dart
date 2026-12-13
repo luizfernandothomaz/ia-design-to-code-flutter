@@ -21,4 +21,14 @@ void main() {
       AppColors.divider,
     );
   });
+
+  testWidgets('vertical: 1 pt de largura, altura do pai', (tester) async {
+    await tester.pumpWidget(
+      wrap(const SizedBox(height: 48, child: AppDivider.vertical())),
+    );
+    expect(
+      tester.getSize(find.byType(AppDivider)),
+      const Size(AppSizes.dividerThickness, 48),
+    );
+  });
 }

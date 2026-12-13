@@ -1,0 +1,43 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: home
+modulo: home
+imagens:
+  padrao: "design/telas/car-rent-web/HF - Home Car Rent.png"
+  estados: {}
+design:
+  designer: ""                      # a definir: dono da tela no Figma
+  figma_link: ""
+  versao_aprovada_em: "2026-12-12"
+codigo:
+  tela: lib/features/home/home/home_screen.dart
+  mock: lib/features/home/home/home_mock.dart
+  assets_mock: assets/mock/home/
+  componentes_usados:
+    - lib/design_system/components/app_top_bar/app_top_bar.dart
+    - lib/design_system/components/app_logo/app_logo.dart
+    - lib/design_system/components/app_search_field/app_search_field.dart
+    - lib/design_system/components/app_icon_button/app_icon_button.dart
+    - lib/design_system/components/app_avatar/app_avatar.dart
+    - lib/design_system/components/promo_banner/promo_banner.dart
+    - lib/design_system/components/rental_picker_panel/rental_picker_panel.dart
+    - lib/design_system/components/app_button/app_button.dart
+    - lib/design_system/components/app_link/app_link.dart
+    - lib/design_system/components/car_card/car_card.dart
+    - lib/design_system/components/app_footer/app_footer.dart
+    - lib/design_system/components/app_divider/app_divider.dart
+testes:
+  widget: test/features/home/home/home_screen_test.dart
+  golden: test/features/home/home/home_screen_golden_test.dart
+openspec:
+  change: openspec/changes/tela-home/proposal.md
+divergencias_conhecidas:
+  - "Volante (spec Manual) ainda não existe na biblioteca: setting-2 no lugar nos 12 cards."
+  - "Imagens (carros, avatar) são recortes provisórios do PNG; carros dos cards com fundo branco."
+  - "Padrão decorativo do fundo dos banners (círculos e setas) não exportado: fundo liso info / primary."
+  - "Margens arredondadas para a escala: conteúdo, barra e rodapé com 48 (imagem: 64 e 60). Cards ficam com 312 de largura (imagem: 304)."
+  - "Busca ocupa o espaço livre da barra (imagem: 492 fixa); logo → busca 48 (imagem: ~80)."
+  - "Banners com altura de linha 1,4 (imagem: 1,5) e carro centralizado (imagem: ~28 pt à direita); banner com 369 (imagem: 360)."
+  - "Botão de troca (Pick-Up/Drop-Off) com 52, sem brilho (imagem: 60 com brilho)."
+  - "Badge de notificação com 12 (imagem: ~11)."
+  - "Rodapé: cinzas neutros da imagem (#848484, #E0E0E0) em textMuted e divider; padding 48 e colunas a 48 (imagem: 60–80 e colunas a cada 212). Página ~56 pt mais curta que o frame."
+  - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."

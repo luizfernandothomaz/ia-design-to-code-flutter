@@ -6,7 +6,7 @@ echo "1/4 analyze"
 flutter analyze
 
 echo "2/4 sem estilo literal nas telas"
-if grep -rnE 'Color\(0x|Colors\.|TextStyle\(|BorderRadius\.circular\([0-9]|EdgeInsets\.[a-z]+\([^)]*[0-9]' lib/features; then
+if grep -rnE 'Color\(0x|(^|[^A-Za-z_])Colors\.|TextStyle\(|BorderRadius\.circular\([0-9]|EdgeInsets\.[a-z]+\([^)]*[0-9]' lib/features; then
   echo "ERRO: use tokens de lib/design_system/tokens em vez de valores literais." >&2
   exit 1
 fi

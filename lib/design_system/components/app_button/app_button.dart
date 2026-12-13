@@ -151,7 +151,9 @@ class _AppButtonState extends State<AppButton> {
       padding: isIconOnly
           ? null
           : EdgeInsets.symmetric(horizontal: size.paddingHorizontal),
-      alignment: Alignment.center,
+      // Só centraliza quando a largura é dada (expand ou quadrado): com
+      // `alignment`, o Container ocupa toda a largura livre do pai.
+      alignment: widget.expand || isIconOnly ? Alignment.center : null,
       decoration: BoxDecoration(
         color: colors.background,
         borderRadius: AppRadius.buttonAll,

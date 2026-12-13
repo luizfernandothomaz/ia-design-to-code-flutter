@@ -56,7 +56,7 @@ void main() {
   testWidgets('variantes x estados x tamanhos', (tester) async {
     tester.view
       ..devicePixelRatio = 2
-      ..physicalSize = const Size(760 * 2, 1160 * 2);
+      ..physicalSize = const Size(760 * 2, 1560 * 2);
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
