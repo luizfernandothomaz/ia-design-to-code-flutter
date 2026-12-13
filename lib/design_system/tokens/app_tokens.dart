@@ -99,6 +99,8 @@ abstract final class AppColors {
   static const error = AppPalette.error500;
   static const warning = AppPalette.warning500;
   static const info = AppPalette.info500;
+  static const infoPressed = AppPalette.info700;
+  static const infoDisabled = AppPalette.info200;
   static const infoSoft = AppPalette.info100;
 
   static const favorite = AppPalette.error500;
@@ -171,6 +173,7 @@ abstract final class AppRadius {
   static const buttonAll = BorderRadius.all(Radius.circular(button));
   static const cardAll = BorderRadius.all(Radius.circular(card));
   static const inputAll = BorderRadius.all(Radius.circular(input));
+  static const fullAll = BorderRadius.all(Radius.circular(full));
 }
 
 /// Medidas fixas de componentes (não são espaçamentos).
@@ -243,4 +246,46 @@ abstract final class AppSizes {
   static const double paymentTileContentGapCompact = AppSpacing.lg;
 
   static const double dividerThickness = 1;
+
+  /// Barra do topo (web): 124 = padding vertical 40 + controles 44.
+  static const double topBarControlSize = 44;
+  static const double topBarPaddingVertical = AppSpacing.xxxl;
+  static const double topBarPaddingHorizontal = AppSpacing.huge;
+  static const double topBarLogoGap = AppSpacing.huge;
+  static const double topBarActionGap = AppSpacing.lg;
+  static const double searchHeight = topBarControlSize;
+  static const double searchPaddingHorizontal = AppSpacing.lg;
+  static const double searchIconGap = AppSpacing.lg;
+  static const double iconButtonSize = topBarControlSize;
+  static const double badgeSize = AppSpacing.sm;
+  static const double avatarSize = topBarControlSize;
+
+  static const double bannerPadding = AppSpacing.xl;
+  static const double bannerTitleGap = AppSpacing.md;
+  static const double bannerButtonGap = AppSpacing.lg;
+
+  static const double pickerPaddingVertical = AppSpacing.xl;
+  static const double pickerPaddingHorizontal = AppSpacing.huge;
+  static const double pickerRadioGap = AppSpacing.md;
+  static const double pickerColumnGap = AppSpacing.xl;
+  static const double pickerLabelGap = AppSpacing.xs;
+  static const double pickerSwapGap = AppSpacing.huge;
+
+  static const double footerPadding = AppSpacing.huge;
+  static const double footerLogoGap = AppSpacing.md;
+  static const double footerTitleGap = AppSpacing.xxxl;
+  static const double footerLinkGap = AppSpacing.xl;
+  static const double footerColumnGap = AppSpacing.huge;
+  static const double footerDividerGap = AppSpacing.huge;
+  static const double footerBottomGap = AppSpacing.xxxl;
+  static const double footerLegalGap = AppSpacing.huge;
+
+  /// Página web (Home): margem e ritmo vertical.
+  static const double pageMargin = AppSpacing.huge;
+  static const double pageSectionGap = AppSpacing.xxl;
+  static const double pageTitleGapBefore = AppSpacing.huge;
+  static const double pageTitleGapAfter = AppSpacing.xxl;
+  static const double pageGridGap = AppSpacing.xxl;
+  static const double pageTitleInset = AppSpacing.lg;
+  static const double pageFooterGap = AppSpacing.huge;
 }

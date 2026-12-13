@@ -107,6 +107,8 @@ void main() {
       'error': AppColors.error,
       'warning': AppColors.warning,
       'info': AppColors.info,
+      'infoPressed': AppColors.infoPressed,
+      'infoDisabled': AppColors.infoDisabled,
       'infoSoft': AppColors.infoSoft,
       'favorite': AppColors.favorite,
       'rating': AppColors.rating,
@@ -252,6 +254,48 @@ void main() {
     expect(AppSizes.paymentTileContentGapCompact, esp[pagamento['gapConteudoCompact']]);
     final divisor = comp['divisor'] as Map<String, dynamic>;
     expect(AppSizes.dividerThickness, divisor['espessura']);
+    final barra = comp['barraTopo'] as Map<String, dynamic>;
+    expect(AppSizes.topBarControlSize, barra['tamanhoControle']);
+    expect(AppSizes.topBarPaddingVertical, esp[barra['paddingVertical']]);
+    expect(AppSizes.topBarPaddingHorizontal, esp[barra['paddingHorizontal']]);
+    expect(AppSizes.topBarLogoGap, esp[barra['gapLogoBusca']]);
+    expect(AppSizes.topBarActionGap, esp[barra['gapAcoes']]);
+    final busca = comp['busca'] as Map<String, dynamic>;
+    expect(AppSizes.searchHeight, busca['altura']);
+    expect(AppSizes.searchPaddingHorizontal, esp[busca['paddingHorizontal']]);
+    expect(AppSizes.searchIconGap, esp[busca['gapIcone']]);
+    final botaoIcone = comp['botaoIcone'] as Map<String, dynamic>;
+    expect(AppSizes.iconButtonSize, botaoIcone['tamanho']);
+    expect(AppSizes.badgeSize, esp[botaoIcone['badge']]);
+    expect(AppSizes.avatarSize, (comp['avatar'] as Map<String, dynamic>)['tamanho']);
+    final banner = comp['banner'] as Map<String, dynamic>;
+    expect(AppSizes.bannerPadding, esp[banner['padding']]);
+    expect(AppSizes.bannerTitleGap, esp[banner['gapTitulo']]);
+    expect(AppSizes.bannerButtonGap, esp[banner['gapBotao']]);
+    final seletor = comp['seletorRetirada'] as Map<String, dynamic>;
+    expect(AppSizes.pickerPaddingVertical, esp[seletor['paddingVertical']]);
+    expect(AppSizes.pickerPaddingHorizontal, esp[seletor['paddingHorizontal']]);
+    expect(AppSizes.pickerRadioGap, esp[seletor['gapRadio']]);
+    expect(AppSizes.pickerColumnGap, esp[seletor['gapColuna']]);
+    expect(AppSizes.pickerLabelGap, esp[seletor['gapLabel']]);
+    expect(AppSizes.pickerSwapGap, esp[seletor['gapTroca']]);
+    final rodape = comp['rodape'] as Map<String, dynamic>;
+    expect(AppSizes.footerPadding, esp[rodape['padding']]);
+    expect(AppSizes.footerLogoGap, esp[rodape['gapLogoTexto']]);
+    expect(AppSizes.footerTitleGap, esp[rodape['gapTituloLinks']]);
+    expect(AppSizes.footerLinkGap, esp[rodape['gapLinks']]);
+    expect(AppSizes.footerColumnGap, esp[rodape['gapColunas']]);
+    expect(AppSizes.footerDividerGap, esp[rodape['gapDivisor']]);
+    expect(AppSizes.footerBottomGap, esp[rodape['gapBase']]);
+    expect(AppSizes.footerLegalGap, esp[rodape['gapLinksLegais']]);
+    final pagina = comp['paginaWeb'] as Map<String, dynamic>;
+    expect(AppSizes.pageMargin, esp[pagina['margem']]);
+    expect(AppSizes.pageSectionGap, esp[pagina['gapSecoes']]);
+    expect(AppSizes.pageTitleGapBefore, esp[pagina['gapAntesTitulo']]);
+    expect(AppSizes.pageTitleGapAfter, esp[pagina['gapDepoisTitulo']]);
+    expect(AppSizes.pageGridGap, esp[pagina['gapGrade']]);
+    expect(AppSizes.pageTitleInset, esp[pagina['recuoTitulo']]);
+    expect(AppSizes.pageFooterGap, esp[pagina['gapRodape']]);
   });
 
   test('tema usa os tokens', () {

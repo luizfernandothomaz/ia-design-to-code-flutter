@@ -70,6 +70,15 @@ void main() {
       expect(c(p, {WidgetState.disabled}).background, AppColors.primaryDisabled);
     });
 
+    test('info', () {
+      const i = AppButtonVariant.info;
+      expect(c(i, {}), const AppButtonColors(
+          background: AppColors.info, foreground: AppColors.onPrimary, border: null));
+      expect(c(i, {WidgetState.pressed}).background, AppColors.infoPressed);
+      expect(c(i, {WidgetState.focused}).border, AppColors.focusRing);
+      expect(c(i, {WidgetState.disabled}).background, AppColors.infoDisabled);
+    });
+
     test('secondary', () {
       expect(c(s, {}), const AppButtonColors(
           background: AppColors.surface, foreground: AppColors.textMuted,
@@ -226,5 +235,30 @@ void main() {
       )));
       expect(tester.getSize(find.byType(AppButton)).width, 300);
     });
+  });
+
+  testWidgets('sem expand, fica com a largura do conteúdo mesmo em Column', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppButton(label: 'Rental Car', size: AppButtonSize.card, onPressed: () {}),
+            ],
+          ),
+        ),
+      ),
+    );
+    final largura = tester.getSize(find.byType(AppButton)).width;
+    final texto = tester.getSize(find.text('Rental Car')).width;
+    expect(
+      largura,
+      moreOrLessEquals(
+        texto + 2 * AppSizes.buttonPaddingHorizontalCard + 2 * AppSizes.focusBorderWidth,
+      ),
+    );
   });
 }

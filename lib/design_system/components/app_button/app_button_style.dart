@@ -3,7 +3,8 @@ import 'package:flutter/widgets.dart';
 import '../../tokens/app_tokens.dart';
 
 /// Variantes da página Button do Figma.
-enum AppButtonVariant { primary, secondary, minimal }
+/// `info`: azul claro (botão do 2º banner da Home).
+enum AppButtonVariant { primary, secondary, minimal, info }
 
 /// Tamanhos da página Button + o botão dos cards (web).
 enum AppButtonSize {
@@ -101,6 +102,16 @@ class AppButtonColors {
                       : hovered
                           ? AppColors.borderHover
                           : AppColors.border,
+        );
+      case AppButtonVariant.info:
+        return AppButtonColors(
+          background: disabled
+              ? AppColors.infoDisabled
+              : pressed
+                  ? AppColors.infoPressed
+                  : AppColors.info,
+          foreground: AppColors.onPrimary,
+          border: focused ? AppColors.focusRing : null,
         );
       case AppButtonVariant.minimal:
         return AppButtonColors(
