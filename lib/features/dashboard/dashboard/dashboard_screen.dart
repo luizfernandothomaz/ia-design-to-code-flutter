@@ -116,33 +116,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
     search: AppSearchField(
       key: const Key('dashboard-search'),
       hint: data.searchHint,
-      onFilter: () {},
+      onFilter: () {}, // interacao-pendente (manifesto)
     ),
     actions: [
       AppIconButton(
         key: const Key('dashboard-favorites'),
         icon: AppIcons.heartBold,
         semanticLabel: 'Favorites',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('dashboard-notifications'),
         icon: AppIcons.notificationBold,
         semanticLabel: 'Notifications',
         showBadge: true,
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('dashboard-settings'),
         icon: AppIcons.setting2Bold,
         semanticLabel: 'Settings',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppAvatar(
         key: const Key('dashboard-profile'),
         image: data.avatar,
         semanticLabel: 'Profile',
-        onTap: () {},
+        onTap: () {}, // interacao-pendente (manifesto)
       ),
     ],
   );
@@ -186,7 +186,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: AppRadio(
           key: Key('dashboard-${g.id}'),
           selected: true,
-          onSelected: () {},
+          onSelected: () {}, // interacao-pendente (manifesto)
           label: g.label,
           tone: tone,
         ),
@@ -199,7 +199,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               key: Key('dashboard-${g.id}-${f.label}'),
               label: f.label,
               value: f.value,
-              onTap: () {},
+              onTap: () {}, // interacao-pendente (manifesto)
             ),
         ],
       ),
@@ -241,7 +241,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             label: 'More',
             child: GestureDetector(
               key: const Key('dashboard-chart-more'),
-              onTap: () {},
+              onTap: () {}, // interacao-pendente (manifesto)
               child: const AppIcon(AppIcons.moreLinear),
             ),
           ),
@@ -296,7 +296,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             key: const Key('dashboard-view-all'),
             label: data.viewAllLabel,
             small: true,
-            onTap: () {},
+            onTap: () {}, // interacao-pendente (manifesto)
           ),
         ),
         const SizedBox(height: AppSpacing.md),

@@ -12,6 +12,9 @@
 3. Faltou um componente? PARE e proponha o componente novo no design system (com teste e golden) antes da tela.
 4. Valor da imagem não bate com nenhum token? NÃO invente: liste a divergência e pergunte.
 5. Dados sempre mockados nesta fase: cada tela tem `<tela>_mock.dart`. Nada de chamadas reais de API.
+6. Se aparece como clicável, precisa funcionar. Proibido callback vazio (`() {}`) em `lib/features/**`.
+   Sem destino aprovado? Pergunte; se ficar pendente, marque `// interacao-pendente (manifesto)` e
+   registre em `interacoes_pendentes` do manifesto. Skill `validar-funcionalidade`.
 
 ## Regras de testes (não negociáveis)
 - Todo componente e toda tela têm widget test e golden test.
@@ -28,5 +31,6 @@
 ## Antes de dizer "pronto"
 - [ ] `scripts/verificar.sh` passou (analyze + todos os testes + goldens)
 - [ ] Manifesto atualizado
+- [ ] `validar-funcionalidade`: nada clicável sem ação (ou pendente registrado com motivo)
 - [ ] Nenhum valor literal de estilo em `lib/features/**`
 - [ ] Divergências com a imagem listadas na change, se houver

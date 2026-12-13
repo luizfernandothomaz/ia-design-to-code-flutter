@@ -133,6 +133,9 @@ class ReviewList extends StatelessWidget {
             Center(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
+                // A seta também aciona, mas para o leitor de tela o alvo é
+                // só o link (um alvo por ação).
+                excludeFromSemantics: true,
                 onTap: onShowAll,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

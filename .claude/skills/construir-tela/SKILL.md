@@ -22,8 +22,10 @@ Entrada: caminho da imagem (ex.: `design/telas/auth/login.png`) e estados extras
    Gerar os goldens só desta tela: `flutter test --update-goldens test/features/<modulo>/<tela>/`.
 7. **Comparar** o golden gerado com a imagem do Figma lado a lado e listar diferenças visíveis.
    Corrigir ou registrar em `divergencias_conhecidas` do manifesto.
-8. **Manifesto**: criar/atualizar `design/manifestos/<tela>.yaml` (modelo: `login.yaml`).
-9. **Verificar**: `scripts/verificar.sh`. Só concluir com tudo verde.
+8. **Funcionalidade**: rodar a skill `validar-funcionalidade`. Tudo que aparece como clicável
+   funciona ou fica em `interacoes_pendentes` do manifesto, com motivo e pergunta ao usuário.
+9. **Manifesto**: criar/atualizar `design/manifestos/<tela>.yaml` (modelo: `login.yaml`).
+10. **Verificar**: `scripts/verificar.sh`. Só concluir com tudo verde.
 
 ## Saída
 Resumo com: componentes usados, tokens usados, componentes novos propostos, divergências, resultado do verificar.sh.

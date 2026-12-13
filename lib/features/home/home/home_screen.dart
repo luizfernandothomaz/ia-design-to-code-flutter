@@ -105,14 +105,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       title: column.title,
                       links: [
                         for (final link in column.links)
-                          AppFooterLink(link, onTap: () {}),
+                          AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                       ],
                     ),
                 ],
                 copyright: data.copyright,
                 legalLinks: [
                   for (final link in data.legalLinks)
-                    AppFooterLink(link, onTap: () {}),
+                    AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                 ],
               ),
             ],
@@ -127,33 +127,33 @@ class _HomeScreenState extends State<HomeScreen> {
     search: AppSearchField(
       key: const Key('home-search'),
       hint: data.searchHint,
-      onFilter: () {},
+      onFilter: () {}, // interacao-pendente (manifesto)
     ),
     actions: [
       AppIconButton(
         key: const Key('home-favorites'),
         icon: AppIcons.heartBold,
         semanticLabel: 'Favorites',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('home-notifications'),
         icon: AppIcons.notificationBold,
         semanticLabel: 'Notifications',
         showBadge: true,
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('home-settings'),
         icon: AppIcons.setting2Bold,
         semanticLabel: 'Settings',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppAvatar(
         key: const Key('home-profile'),
         image: data.avatar,
         semanticLabel: 'Profile',
-        onTap: () {},
+        onTap: () {}, // interacao-pendente (manifesto)
       ),
     ],
   );
@@ -185,10 +185,10 @@ class _HomeScreenState extends State<HomeScreen> {
     label: mode == _RentalMode.pickUp ? data.pickUpLabel : data.dropOffLabel,
     tone: mode == _RentalMode.pickUp ? AppRadioTone.primary : AppRadioTone.info,
     selected: true,
-    onSelected: () {},
+    onSelected: () {}, // interacao-pendente (manifesto)
     fields: [
       for (final field in data.pickerFields)
-        RentalPickerField(label: field.label, hint: field.hint, onTap: () {}),
+        RentalPickerField(label: field.label, hint: field.hint, onTap: () {}), // interacao-pendente (manifesto)
     ],
   );
 
@@ -196,7 +196,7 @@ class _HomeScreenState extends State<HomeScreen> {
     pickUp: _picker(_RentalMode.pickUp),
     dropOff: _picker(_RentalMode.dropOff),
     swapKey: const Key('home-swap'),
-    onSwap: () {},
+    onSwap: () {}, // interacao-pendente (manifesto)
   );
 
   Widget _sectionTitle(String title, {Widget? trailing}) => Padding(

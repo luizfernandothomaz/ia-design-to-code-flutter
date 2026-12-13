@@ -39,6 +39,19 @@ testes:
   golden: test/features/dashboard/dashboard/dashboard_screen_golden_test.dart
 openspec:
   change: openspec/changes/tela-dashboard/proposal.md
+interacoes_pendentes:   # aparece na tela mas ainda não funciona (teste: test/features/funcionalidade_test.dart)
+  - "Filter: painel de filtros da busca sem design"
+  - "Favorites: tela de destino não existe no design"
+  - "Notifications, new: tela de destino não existe no design"
+  - "Settings: tela de destino não existe no design"
+  - "Profile: tela de destino não existe no design"
+  - "Locations: Kota Semarang: seletor de cidade/data/hora sem design"
+  - "Date: 20 July 2022: seletor de cidade/data/hora sem design"
+  - "Time: 07.00: seletor de cidade/data/hora sem design"
+  - "Date: 21 July 2022: seletor de cidade/data/hora sem design"
+  - "Time: 01.00: seletor de cidade/data/hora sem design"
+  - "More: menu do card sem design"
+  - "View All: lista completa de transações sem design"
 divergencias_conhecidas:
   - "Cores do donut mapeadas para a paleta info (800, 700, 500, 300, 200); na imagem: #0B466C, #1972AC, #2599E5, #74B9ED, #B4D8F5 (decisão 2026-12-13). O primeiro tom fica mais azul e menos petróleo."
   - "Colunas iguais (imagem: 534 e 524)."

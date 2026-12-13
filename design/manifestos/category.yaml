@@ -34,6 +34,31 @@ testes:
   golden: test/features/category/category/category_screen_golden_test.dart
 openspec:
   change: openspec/changes/tela-category/proposal.md
+interacoes_pendentes:   # aparece na tela mas ainda não funciona (teste: test/features/funcionalidade_test.dart)
+  - "Filter: painel de filtros da busca sem design"
+  - "Favorites: tela de destino não existe no design"
+  - "Notifications, new: tela de destino não existe no design"
+  - "Settings: tela de destino não existe no design"
+  - "Profile: tela de destino não existe no design"
+  - "Locations / Select your city: seletor de cidade/data/hora sem design"
+  - "Date / Select your date: seletor de cidade/data/hora sem design"
+  - "Time / Select your time: seletor de cidade/data/hora sem design"
+  - "Swap pick-up and drop-off: campos sem valor para trocar até existir o seletor"
+  - "Show more car: sem design/mock da lista com mais carros"
+  - "How it works: página do rodapé não existe no design"
+  - "Featured: página do rodapé não existe no design"
+  - "Partnership: página do rodapé não existe no design"
+  - "Bussiness Relation: página do rodapé não existe no design"
+  - "Events: página do rodapé não existe no design"
+  - "Blog: página do rodapé não existe no design"
+  - "Podcast: página do rodapé não existe no design"
+  - "Invite a friend: página do rodapé não existe no design"
+  - "Discord: página do rodapé não existe no design"
+  - "Instagram: página do rodapé não existe no design"
+  - "Twitter: página do rodapé não existe no design"
+  - "Facebook: página do rodapé não existe no design"
+  - "Privacy & Policy: página do rodapé não existe no design"
+  - "Terms & Condition: página do rodapé não existe no design"
 divergencias_conhecidas:
   - "Volante (spec Manual/Electric) ainda não existe na biblioteca: setting-2 no lugar nos 9 cards."
   - "Imagens dos carros e avatar são recortes provisórios do PNG (fundo branco)."

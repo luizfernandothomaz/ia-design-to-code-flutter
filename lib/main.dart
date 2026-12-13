@@ -22,7 +22,18 @@ void main() {
 /// Navegação: logo → Home; "Rent Now" dos cards → Detail; "View All", "Show
 /// more car" e banners → Category; "Rent Now" da Detail → Payment.
 class MorentApp extends StatelessWidget {
-  const MorentApp({super.key});
+  const MorentApp({
+    super.key,
+    this.initialRoute = homeRoute,
+    this.navigatorObservers = const [],
+  });
+
+  /// Rota inicial (testes abrem cada tela direto).
+  final String initialRoute;
+
+  /// Observadores da navegação (o teste de funcionalidade usa para saber se
+  /// um toque navegou).
+  final List<NavigatorObserver> navigatorObservers;
 
   static const homeRoute = '/';
   static const categoryRoute = '/category';
@@ -47,7 +58,8 @@ class MorentApp extends StatelessWidget {
       title: 'MORENT',
       theme: AppTheme.light,
       debugShowCheckedModeBanner: false,
-      initialRoute: homeRoute,
+      initialRoute: initialRoute,
+      navigatorObservers: navigatorObservers,
       routes: {
         homeRoute: (context) => HomeScreen(
           data: homeMock,

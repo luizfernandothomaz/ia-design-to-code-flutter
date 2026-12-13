@@ -61,14 +61,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       title: column.title,
                       links: [
                         for (final link in column.links)
-                          AppFooterLink(link, onTap: () {}),
+                          AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                       ],
                     ),
                 ],
                 copyright: data.copyright,
                 legalLinks: [
                   for (final link in data.legalLinks)
-                    AppFooterLink(link, onTap: () {}),
+                    AppFooterLink(link, onTap: () {}), // interacao-pendente (manifesto)
                 ],
               ),
             ],
@@ -118,26 +118,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
         key: const Key('payment-favorites'),
         icon: AppIcons.heartBold,
         semanticLabel: 'Favorites',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('payment-notifications'),
         icon: AppIcons.notificationBold,
         semanticLabel: 'Notifications',
         showBadge: true,
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppIconButton(
         key: const Key('payment-settings'),
         icon: AppIcons.setting2Bold,
         semanticLabel: 'Settings',
-        onPressed: () {},
+        onPressed: () {}, // interacao-pendente (manifesto)
       ),
       AppAvatar(
         key: const Key('payment-profile'),
         image: data.avatar,
         semanticLabel: 'Profile',
-        onTap: () {},
+        onTap: () {}, // interacao-pendente (manifesto)
       ),
     ],
   );
@@ -181,7 +181,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         child: AppRadio(
           key: Key('payment-$id'),
           selected: true,
-          onSelected: () {},
+          onSelected: () {}, // interacao-pendente (manifesto)
           label: label,
           tone: tone,
         ),
@@ -193,7 +193,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             key: Key('payment-$id-${f.label}'),
             label: f.label,
             hint: f.hint,
-            onTap: () {},
+            onTap: () {}, // interacao-pendente (manifesto)
           ),
       ]),
     ],
@@ -267,7 +267,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             key: const Key('payment-rent'),
             label: data.rentLabel,
             size: AppButtonSize.large,
-            onPressed: () {},
+            onPressed: () {}, // interacao-pendente (manifesto)
           ),
         ),
         const SizedBox(height: AppSizes.paymentButtonGap),
@@ -296,7 +296,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       key: const Key('payment-promo'),
       hint: data.promoHint,
       actionLabel: data.promoAction,
-      onApply: (_) {},
+      onApply: (_) {}, // interacao-pendente (manifesto)
     ),
     total: PriceRow.total(
       label: data.totalLabel,
