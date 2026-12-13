@@ -234,6 +234,7 @@ void main() {
     expect(AppSizes.cardPaddingCompact, esp[card['paddingCompact']]);
     final carro = comp['cardCarro'] as Map<String, dynamic>;
     expect(AppSizes.carCardHeight, carro['alturaVertical']);
+    expect(AppSizes.carCardMinWidth, carro['larguraMinima']);
     expect(AppSizes.carCardHeightCompact, carro['alturaVerticalCompact']);
     expect(AppSizes.carCardHeightHorizontal, carro['alturaHorizontal']);
     expect(AppSizes.carCardFooterGap, esp[carro['gapRodape']]);
@@ -455,5 +456,12 @@ void main() {
     expect(theme.textTheme.bodyLarge!.fontFamily, AppTextStyleSet.fontFamily);
     expect(theme.textTheme.bodyLarge!.color, AppColors.textPrimary);
     expect(theme.inputDecorationTheme.fillColor, AppColors.surfaceMuted);
+  });
+
+  test('breakpoints', () {
+    final bp = json['breakpoints'] as Map<String, dynamic>;
+    expect(AppBreakpoints.mobile, bp['mobile']);
+    expect(AppBreakpoints.minimum, bp['minimo']);
+    expect(AppBreakpoints.wide, bp['largo']);
   });
 }

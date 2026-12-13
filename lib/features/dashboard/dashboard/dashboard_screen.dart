@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design_system/components/app_layout/app_layout.dart';
 import '../../../design_system/components/app_avatar/app_avatar.dart';
 import '../../../design_system/components/app_card/app_card.dart';
 import '../../../design_system/components/app_divider/app_divider.dart';
@@ -41,57 +42,71 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _topBar(),
-          Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _sideNav(),
-                Expanded(
-                  // Os cards ocupam pelo menos a altura visível (como na
-                  // imagem) e crescem com o conteúdo, com rolagem.
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => SingleChildScrollView(
-                      padding: const EdgeInsets.all(AppSizes.dashboardMargin),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight:
-                              constraints.maxHeight -
-                              2 * AppSizes.dashboardMargin,
+      body: AppMinWidth(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _topBar(),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _sideNav(),
+                  Expanded(
+                    // Os cards ocupam pelo menos a altura visível (como na
+                    // imagem) e crescem com o conteúdo, com rolagem.
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => SingleChildScrollView(
+                        padding: const EdgeInsets.all(AppSizes.dashboardMargin),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight:
+                                constraints.maxHeight -
+                                2 * AppSizes.dashboardMargin,
+                          ),
+                          child: IntrinsicHeight(child: _content()),
                         ),
-                        child: IntrinsicHeight(child: _content()),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  Widget _content() => Row(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(child: _details()),
-      const SizedBox(width: AppSizes.dashboardColumnGap),
-      Expanded(
-        child: Column(
+  /// Duas colunas até a base; abaixo de [AppBreakpoints.wide], empilhadas.
+  Widget _content() => !AppLayout.isWide(context)
+      ? Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            _details(expand: false),
+            const SizedBox(height: AppSizes.dashboardCardGap),
             _chart(),
             const SizedBox(height: AppSizes.dashboardCardGap),
-            Expanded(child: _transactions()),
+            _transactions(),
           ],
-        ),
-      ),
-    ],
-  );
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: _details()),
+            const SizedBox(width: AppSizes.dashboardColumnGap),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _chart(),
+                  const SizedBox(height: AppSizes.dashboardCardGap),
+                  Expanded(child: _transactions()),
+                ],
+              ),
+            ),
+          ],
+        );
 
   Widget _topBar() => AppTopBar(
     search: AppSearchField(
@@ -187,7 +202,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ],
   );
 
-  Widget _details() => RentalDetailsCard(
+  Widget _details({bool expand = true}) => RentalDetailsCard(
     key: const Key('dashboard-details'),
     title: data.detailsTitle,
     map: data.map,
@@ -195,7 +210,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     carName: data.carName,
     carType: data.carType,
     code: data.code,
-    expand: true,
+    expand: expand,
     groups: [
       for (var i = 0; i < data.groups.length; i++)
         _group(
