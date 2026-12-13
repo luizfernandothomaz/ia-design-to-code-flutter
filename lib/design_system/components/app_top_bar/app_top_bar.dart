@@ -9,12 +9,13 @@ import '../app_search_field/app_search_field.dart';
 class AppTopBar extends StatelessWidget {
   const AppTopBar({
     super.key,
-    required this.search,
+    this.search,
     required this.actions,
   });
 
-  /// Normalmente um [AppSearchField].
-  final AppSearchField search;
+  /// Normalmente um [AppSearchField]. null = sem busca (Payment): as ações
+  /// ficam à direita.
+  final AppSearchField? search;
 
   /// Botões redondos e avatar, da esquerda para a direita.
   final List<Widget> actions;
@@ -38,9 +39,12 @@ class AppTopBar extends StatelessWidget {
       child: Row(
         children: [
           const AppLogo(),
-          const SizedBox(width: AppSizes.topBarLogoGap),
-          Expanded(child: search),
-          const SizedBox(width: AppSizes.topBarLogoGap),
+          if (search case final search?) ...[
+            const SizedBox(width: AppSizes.topBarLogoGap),
+            Expanded(child: search),
+            const SizedBox(width: AppSizes.topBarLogoGap),
+          ] else
+            const Spacer(),
           for (var i = 0; i < actions.length; i++) ...[
             if (i > 0) const SizedBox(width: AppSizes.topBarActionGap),
             actions[i],

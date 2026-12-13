@@ -27,3 +27,4 @@ const mockReviewer2 = ExactAssetImage(
   'assets/mock/detail/reviewer_2.png',
   scale: 2,
 );
+const mockPaymentCar = ExactAssetImage('assets/mock/payment/car.png', scale: 2);
