@@ -22,7 +22,10 @@ import 'payment_mock.dart';
 /// Payment web (1440): formulário em 4 etapas à esquerda e resumo do aluguel
 /// à direita. Recebe os dados por parâmetro (mock nesta fase).
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key, required this.data});
+  const PaymentScreen({super.key, required this.data, this.onLogo});
+
+  /// Toque no logo (Home).
+  final VoidCallback? onLogo;
 
   final PaymentData data;
 
@@ -109,6 +112,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         );
 
   Widget _topBar() => AppTopBar(
+    onLogoTap: widget.onLogo,
     actions: [
       AppIconButton(
         key: const Key('payment-favorites'),

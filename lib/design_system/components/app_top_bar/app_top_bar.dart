@@ -11,7 +11,11 @@ class AppTopBar extends StatelessWidget {
     super.key,
     this.search,
     required this.actions,
+    this.onLogoTap,
   });
+
+  /// Toque no logo (normalmente abre a Home).
+  final VoidCallback? onLogoTap;
 
   /// Normalmente um [AppSearchField]. null = sem busca (Payment): as ações
   /// ficam à direita.
@@ -38,7 +42,7 @@ class AppTopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const AppLogo(),
+          AppLogo(onTap: onLogoTap),
           if (search case final search?) ...[
             const SizedBox(width: AppSizes.topBarLogoGap),
             Expanded(child: search),

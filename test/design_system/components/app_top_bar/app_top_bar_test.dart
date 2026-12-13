@@ -102,4 +102,17 @@ void main() {
       AppSizes.topBarPaddingHorizontal,
     );
   });
+
+  testWidgets('onLogoTap: toque no logo', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AppTopBar(onLogoTap: () => taps++, actions: const []),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(AppLogo));
+    expect(taps, 1);
+  });
 }

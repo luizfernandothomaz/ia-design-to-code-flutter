@@ -31,6 +31,9 @@ codigo:
     - lib/design_system/components/donut_chart/donut_chart.dart
     - lib/design_system/components/app_link/app_link.dart
     - lib/design_system/components/transaction_item/transaction_item.dart
+navegacao:
+  - "logo → /"
+  - "itens do menu só mudam a seleção (não há outras telas admin)"
 testes:
   widget: test/features/dashboard/dashboard/dashboard_screen_test.dart
   golden: test/features/dashboard/dashboard/dashboard_screen_golden_test.dart

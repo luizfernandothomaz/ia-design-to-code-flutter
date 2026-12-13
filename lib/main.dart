@@ -18,8 +18,9 @@ void main() {
 
 /// App do Car Rent. Nesta fase cada tela abre por rota, com dados mock
 /// (no navegador: `/#/` = Home, `/#/category` = Category, `/#/detail` =
-/// Detail, `/#/payment` = Payment, `/#/dashboard` = Dashboard Admin). Ainda não há
-/// navegação entre as telas.
+/// Detail, `/#/payment` = Payment, `/#/dashboard` = Dashboard Admin).
+/// Navegação: logo → Home; "Rent Now" dos cards → Detail; "View All", "Show
+/// more car" e banners → Category; "Rent Now" da Detail → Payment.
 class MorentApp extends StatelessWidget {
   const MorentApp({super.key});
 
@@ -29,6 +30,17 @@ class MorentApp extends StatelessWidget {
   static const paymentRoute = '/payment';
   static const dashboardRoute = '/dashboard';
 
+  /// Abre [route]. Home volta ao início da pilha; as demais empilham.
+  /// Dados mock: a Detail mostra sempre o mesmo carro nesta fase.
+  static void _go(BuildContext context, String route) {
+    final navigator = Navigator.of(context);
+    if (route == homeRoute) {
+      navigator.pushNamedAndRemoveUntil(homeRoute, (_) => false);
+    } else {
+      navigator.pushNamed(route);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -37,11 +49,32 @@ class MorentApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: homeRoute,
       routes: {
-        homeRoute: (_) => HomeScreen(data: homeMock),
-        categoryRoute: (_) => CategoryScreen(data: categoryMock),
-        detailRoute: (_) => DetailScreen(data: detailMock),
-        paymentRoute: (_) => PaymentScreen(data: paymentMock),
-        dashboardRoute: (_) => DashboardScreen(data: dashboardMock),
+        homeRoute: (context) => HomeScreen(
+          data: homeMock,
+          onLogo: () => _go(context, homeRoute),
+          onOpenCar: (_) => _go(context, detailRoute),
+          onOpenCategory: () => _go(context, categoryRoute),
+        ),
+        categoryRoute: (context) => CategoryScreen(
+          data: categoryMock,
+          onLogo: () => _go(context, homeRoute),
+          onOpenCar: (_) => _go(context, detailRoute),
+        ),
+        detailRoute: (context) => DetailScreen(
+          data: detailMock,
+          onLogo: () => _go(context, homeRoute),
+          onOpenCar: (_) => _go(context, detailRoute),
+          onOpenCategory: () => _go(context, categoryRoute),
+          onRent: () => _go(context, paymentRoute),
+        ),
+        paymentRoute: (context) => PaymentScreen(
+          data: paymentMock,
+          onLogo: () => _go(context, homeRoute),
+        ),
+        dashboardRoute: (context) => DashboardScreen(
+          data: dashboardMock,
+          onLogo: () => _go(context, homeRoute),
+        ),
       },
     );
   }

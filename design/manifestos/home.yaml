@@ -25,6 +25,10 @@ codigo:
     - lib/design_system/components/car_card/car_card.dart
     - lib/design_system/components/app_footer/app_footer.dart
     - lib/design_system/components/app_divider/app_divider.dart
+navegacao:
+  - "logo → /"
+  - ""Rent Now" dos cards → /detail"
+  - ""View All", "Show more car" e banners → /category"
 testes:
   widget: test/features/home/home/home_screen_test.dart
   golden: test/features/home/home/home_screen_golden_test.dart

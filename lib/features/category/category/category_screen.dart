@@ -18,7 +18,18 @@ import 'category_mock.dart';
 /// Category web (1440): filtros à esquerda e 3 cards por linha.
 /// Recebe os dados por parâmetro (mock nesta fase).
 class CategoryScreen extends StatefulWidget {
-  const CategoryScreen({super.key, required this.data});
+  const CategoryScreen({
+    super.key,
+    required this.data,
+    this.onLogo,
+    this.onOpenCar,
+  });
+
+  /// Toque no logo (Home).
+  final VoidCallback? onLogo;
+
+  /// "Rent Now" de um card: id do carro (Detail).
+  final ValueChanged<String>? onOpenCar;
 
   final CategoryData data;
 
@@ -99,6 +110,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   }
 
   Widget _topBar() => AppTopBar(
+    onLogoTap: widget.onLogo,
     search: AppSearchField(
       key: const Key('category-search'),
       hint: data.searchHint,
@@ -225,7 +237,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     isFavorite: _favorites[car.id]!,
     onFavoriteChanged: (v) => setState(() => _favorites[car.id] = v),
     actionLabel: data.rentLabel,
-    onAction: () {},
+    onAction: () => widget.onOpenCar?.call(car.id),
   );
 
   Widget _showMore() => Row(

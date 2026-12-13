@@ -29,6 +29,11 @@ codigo:
     - lib/design_system/components/app_link/app_link.dart
     - lib/design_system/components/car_card/car_card.dart
     - lib/design_system/components/app_footer/app_footer.dart
+navegacao:
+  - "logo → /"
+  - ""Rent Now" do painel → /payment"
+  - ""Rent Now" dos cards → /detail"
+  - ""View All" → /category"
 testes:
   widget: test/features/detail/detail/detail_screen_test.dart
   golden: test/features/detail/detail/detail_screen_golden_test.dart

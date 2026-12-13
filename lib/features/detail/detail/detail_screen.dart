@@ -20,7 +20,26 @@ import 'detail_mock.dart';
 /// Detail web (1440): filtros à esquerda; galeria, painel do carro, reviews e
 /// duas seções de cards. Recebe os dados por parâmetro (mock nesta fase).
 class DetailScreen extends StatefulWidget {
-  const DetailScreen({super.key, required this.data});
+  const DetailScreen({
+    super.key,
+    required this.data,
+    this.onLogo,
+    this.onOpenCar,
+    this.onOpenCategory,
+    this.onRent,
+  });
+
+  /// Toque no logo (Home).
+  final VoidCallback? onLogo;
+
+  /// "Rent Now" de um card: id do carro (Detail).
+  final ValueChanged<String>? onOpenCar;
+
+  /// "View All", "Show more car" e banners (Category).
+  final VoidCallback? onOpenCategory;
+
+  /// "Rent Now" do painel (Payment).
+  final VoidCallback? onRent;
 
   final DetailData data;
 
@@ -120,6 +139,7 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   Widget _topBar() => AppTopBar(
+    onLogoTap: widget.onLogo,
     search: AppSearchField(
       key: const Key('detail-search'),
       hint: data.searchHint,
@@ -265,7 +285,7 @@ class _DetailScreenState extends State<DetailScreen> {
       onFavoriteChanged: (v) => setState(() => _favorite = v),
       actionLabel: data.rentLabel,
       actionKey: const Key('detail-rent'),
-      onAction: () {},
+      onAction: () => widget.onRent?.call(),
     ),
   );
 
@@ -287,7 +307,7 @@ class _DetailScreenState extends State<DetailScreen> {
         AppLink(
           key: Key('detail-view-all-$id'),
           label: data.viewAllLabel,
-          onTap: () {},
+          onTap: () => widget.onOpenCategory?.call(),
         ),
       ],
     ),
@@ -316,6 +336,6 @@ class _DetailScreenState extends State<DetailScreen> {
     isFavorite: _favorites[car.id]!,
     onFavoriteChanged: (v) => setState(() => _favorites[car.id] = v),
     actionLabel: data.rentLabel,
-    onAction: () {},
+    onAction: () => widget.onOpenCar?.call(car.id),
   );
 }
