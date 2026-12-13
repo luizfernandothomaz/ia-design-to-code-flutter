@@ -42,4 +42,23 @@ void main() {
       ),
     );
   });
+
+  testWidgets('app_top_bar_sem_busca', (tester) async {
+    await expectGolden(
+      tester,
+      name: 'app_top_bar_sem_busca',
+      width: 1100,
+      background: AppColors.background,
+      const AppTopBar(
+        actions: [
+          AppIconButton(
+            icon: AppIcons.heartBold,
+            semanticLabel: 'Favorites',
+            onPressed: null,
+          ),
+          AppAvatar(image: mockAvatar, semanticLabel: 'Profile'),
+        ],
+      ),
+    );
+  });
 }

@@ -359,4 +359,34 @@ abstract final class AppSizes {
   static const double detailTitleGapAfter = AppSpacing.xl;
   static const double detailTitleInset = AppSpacing.xl;
   static const int detailColumns = 3;
+
+  // Seções de formulário (Payment web).
+  static const double formSectionHeaderGap = AppSpacing.xxl;
+  static const double formRowGap = AppSpacing.xl;
+  static const double formColumnGap = AppSpacing.xxl;
+  static const double formGroupGap = AppSpacing.xxxl;
+
+  // Resumo do aluguel (Payment web).
+  static const double rentalSummaryPhotoHeight = galleryThumbnailHeight;
+  static const double rentalSummaryHeaderGap = AppSpacing.xxl;
+  static const double rentalSummaryPhotoGap = AppSpacing.xxxl;
+  static const double rentalSummaryNameGap = AppSpacing.xxs;
+  static const double rentalSummaryDividerGap = AppSpacing.xxl;
+  static const double rentalSummaryRowGap = AppSpacing.lg;
+  static const double rentalSummaryPromoGap = AppSpacing.xxl;
+  static const double rentalSummaryTotalGap = AppSpacing.xxl;
+
+  // Nota (ícone + título + texto).
+  static const double noteIconSize = iconLg;
+  static const double noteIconGap = AppSpacing.md;
+  static const double noteTitleGap = AppSpacing.xs;
+
+  // Página Payment web.
+  static const double paymentMargin = AppSpacing.xxl;
+  static const double paymentColumnGap = AppSpacing.xxl;
+  static const int paymentMainFlex = 7;
+  static const int paymentSummaryFlex = 4;
+  static const double paymentSectionGap = AppSpacing.xxl;
+  static const double paymentMethodGap = AppSpacing.xl;
+  static const double paymentButtonGap = AppSpacing.xxl;
 }

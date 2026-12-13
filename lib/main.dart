@@ -7,6 +7,8 @@ import 'features/detail/detail/detail_mock.dart';
 import 'features/detail/detail/detail_screen.dart';
 import 'features/home/home/home_mock.dart';
 import 'features/home/home/home_screen.dart';
+import 'features/payment/payment/payment_mock.dart';
+import 'features/payment/payment/payment_screen.dart';
 
 void main() {
   runApp(const MorentApp());
@@ -14,7 +16,7 @@ void main() {
 
 /// App do Car Rent. Nesta fase cada tela abre por rota, com dados mock
 /// (no navegador: `/#/` = Home, `/#/category` = Category, `/#/detail` =
-/// Detail). Ainda não há
+/// Detail, `/#/payment` = Payment). Ainda não há
 /// navegação entre as telas.
 class MorentApp extends StatelessWidget {
   const MorentApp({super.key});
@@ -22,6 +24,7 @@ class MorentApp extends StatelessWidget {
   static const homeRoute = '/';
   static const categoryRoute = '/category';
   static const detailRoute = '/detail';
+  static const paymentRoute = '/payment';
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,7 @@ class MorentApp extends StatelessWidget {
         homeRoute: (_) => HomeScreen(data: homeMock),
         categoryRoute: (_) => CategoryScreen(data: categoryMock),
         detailRoute: (_) => DetailScreen(data: detailMock),
+        paymentRoute: (_) => PaymentScreen(data: paymentMock),
       },
     );
   }

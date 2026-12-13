@@ -74,4 +74,32 @@ void main() {
     expect(box.color, AppColors.surface);
     expect((box.border! as Border).bottom.color, AppColors.divider);
   });
+
+  testWidgets('sem busca: ações ficam à direita', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AppTopBar(
+            actions: [
+              AppIconButton(
+                icon: AppIcons.heartBold,
+                semanticLabel: 'Favorites',
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(AppSearchField), findsNothing);
+    final bar = tester.getRect(find.byType(AppTopBar));
+    expect(
+      bar.right - tester.getTopRight(find.byType(AppIconButton)).dx,
+      AppSizes.topBarPaddingHorizontal,
+    );
+    expect(
+      tester.getTopLeft(find.byType(AppLogo)).dx - bar.left,
+      AppSizes.topBarPaddingHorizontal,
+    );
+  });
 }

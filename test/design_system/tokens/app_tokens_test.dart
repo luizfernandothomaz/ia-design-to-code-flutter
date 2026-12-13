@@ -366,6 +366,36 @@ void main() {
     expect(AppSizes.detailTitleGapAfter, esp[detalhe['gapDepoisTitulo']]);
     expect(AppSizes.detailTitleInset, esp[detalhe['recuoTitulo']]);
     expect(AppSizes.detailColumns, detalhe['colunas']);
+    final secao = comp['secaoFormulario'] as Map<String, dynamic>;
+    expect(AppSizes.formSectionHeaderGap, esp[secao['gapCabecalho']]);
+    expect(AppSizes.formRowGap, esp[secao['gapLinhas']]);
+    expect(AppSizes.formColumnGap, esp[secao['gapColunas']]);
+    expect(AppSizes.formGroupGap, esp[secao['gapGrupos']]);
+    final resumo = comp['resumoAluguel'] as Map<String, dynamic>;
+    expect(resumo['alturaFoto'], 'galeria.alturaMiniatura');
+    expect(AppSizes.rentalSummaryPhotoHeight, AppSizes.galleryThumbnailHeight);
+    expect(AppSizes.rentalSummaryHeaderGap, esp[resumo['gapCabecalho']]);
+    expect(AppSizes.rentalSummaryPhotoGap, esp[resumo['gapFotoNome']]);
+    expect(AppSizes.rentalSummaryNameGap, esp[resumo['gapNomeAvaliacao']]);
+    expect(AppSizes.rentalSummaryDividerGap, esp[resumo['gapDivisor']]);
+    expect(AppSizes.rentalSummaryRowGap, esp[resumo['gapLinhas']]);
+    expect(AppSizes.rentalSummaryPromoGap, esp[resumo['gapCupom']]);
+    expect(AppSizes.rentalSummaryTotalGap, esp[resumo['gapTotal']]);
+    final nota = comp['nota'] as Map<String, dynamic>;
+    expect(nota['icone'], 'tamanhoLg');
+    expect(AppSizes.noteIconSize, AppSizes.iconLg);
+    expect(AppSizes.noteIconGap, esp[nota['gapIconeTitulo']]);
+    expect(AppSizes.noteTitleGap, esp[nota['gapTituloTexto']]);
+    final paginaPag = comp['paginaPagamento'] as Map<String, dynamic>;
+    expect(AppSizes.paymentMargin, esp[paginaPag['margem']]);
+    expect(AppSizes.paymentColumnGap, esp[paginaPag['gapColunas']]);
+    expect([
+      AppSizes.paymentMainFlex,
+      AppSizes.paymentSummaryFlex,
+    ], paginaPag['proporcaoColunas']);
+    expect(AppSizes.paymentSectionGap, esp[paginaPag['gapSecoes']]);
+    expect(AppSizes.paymentMethodGap, esp[paginaPag['gapMetodos']]);
+    expect(AppSizes.paymentButtonGap, esp[paginaPag['gapBotao']]);
   });
 
   test('tema usa os tokens', () {

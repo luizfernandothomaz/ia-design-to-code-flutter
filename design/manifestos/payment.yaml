@@ -1,0 +1,49 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: payment
+modulo: payment
+imagens:
+  padrao: "design/telas/car-rent-web/HF - Payment  Car Rent.png"
+  estados: {}
+design:
+  designer: ""                      # a definir: dono da tela no Figma
+  figma_link: ""
+  versao_aprovada_em: "2026-12-13"
+codigo:
+  tela: lib/features/payment/payment/payment_screen.dart
+  mock: lib/features/payment/payment/payment_mock.dart
+  assets_mock: assets/mock/payment/
+  rota: /payment
+  componentes_usados:
+    - lib/design_system/components/app_top_bar/app_top_bar.dart
+    - lib/design_system/components/app_icon_button/app_icon_button.dart
+    - lib/design_system/components/app_avatar/app_avatar.dart
+    - lib/design_system/components/form_section/form_section.dart
+    - lib/design_system/components/section_header/section_header.dart
+    - lib/design_system/components/app_card/app_card.dart
+    - lib/design_system/components/app_text_field/app_text_field.dart
+    - lib/design_system/components/app_select_field/app_select_field.dart
+    - lib/design_system/components/app_radio/app_radio.dart
+    - lib/design_system/components/payment_method_tile/payment_method_tile.dart
+    - lib/design_system/components/app_checkbox/app_checkbox.dart
+    - lib/design_system/components/app_button/app_button.dart
+    - lib/design_system/components/app_note/app_note.dart
+    - lib/design_system/components/rental_summary_card/rental_summary_card.dart
+    - lib/design_system/components/star_rating/star_rating.dart
+    - lib/design_system/components/app_divider/app_divider.dart
+    - lib/design_system/components/price_row/price_row.dart
+    - lib/design_system/components/app_promo_code_field/app_promo_code_field.dart
+    - lib/design_system/components/app_footer/app_footer.dart
+testes:
+  widget: test/features/payment/payment/payment_screen_test.dart
+  golden: test/features/payment/payment/payment_screen_golden_test.dart
+openspec:
+  change: openspec/changes/tela-payment/proposal.md
+divergencias_conhecidas:
+  - "Foto do carro no resumo na altura da miniatura da galeria, 124 (imagem: 132 × 108; decisão 2026-12-13)."
+  - "Escudo de 'All your data are safe' em iconLg 24 (imagem: ~32; decisão 2026-12-13) e com traço linear fino."
+  - "Altura de linha 1,4 nos textos: cada seção fica alguns pontos mais alta; a Confirmation termina ~16 pt abaixo da imagem."
+  - "Colunas na proporção 7:4 (imagem: 852 e 492; ~3 pt de diferença)."
+  - "PayPal e Bitcoin: radio 16 e rótulo a 8 (imagem: radio 22 e rótulo a ~25), como decidido em componentes-pagamento."
+  - "Logos das bandeiras (Visa/Mastercard, PayPal, Bitcoin), foto do carro e avatar são recortes provisórios do PNG."
+  - "Rodapé: mesmas divergências da Home."
+  - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."
