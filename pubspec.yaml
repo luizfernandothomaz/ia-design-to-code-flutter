@@ -69,6 +69,7 @@ flutter:
     - assets/mock/category/
     - assets/mock/detail/
     - assets/mock/payment/
+    - assets/mock/dashboard/
 
   # Plus Jakarta Sans (OFL, assets/fonts/OFL.txt). Empacotada para os goldens renderizarem a fonte real.
   fonts:

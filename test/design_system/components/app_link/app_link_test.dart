@@ -53,4 +53,16 @@ void main() {
     );
     handle.dispose();
   });
+
+  testWidgets('small usa caption', (tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: AppLink(label: 'View All', onTap: null, small: true),
+      ),
+    );
+    final style = tester.widget<Text>(find.text('View All')).style!;
+    expect(style.fontSize, AppTextStyles.caption.semibold.fontSize);
+    expect(style.color, AppColors.primary);
+  });
 }
