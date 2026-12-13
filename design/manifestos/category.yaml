@@ -1,0 +1,44 @@
+# Manifesto: liga a imagem do Figma ao código que a implementa.
+tela: category
+modulo: category
+imagens:
+  padrao: "design/telas/car-rent-web/HF - Category Car Rent.png"
+  estados: {}
+  # "HF - Category Car Rent (1|2|3).png" são o mesmo arquivo (bytes idênticos): não há estados extras.
+design:
+  designer: ""                      # a definir: dono da tela no Figma
+  figma_link: ""
+  versao_aprovada_em: "2026-12-13"
+codigo:
+  tela: lib/features/category/category/category_screen.dart
+  mock: lib/features/category/category/category_mock.dart
+  assets_mock: assets/mock/category/
+  rota: /category
+  componentes_usados:
+    - lib/design_system/components/app_top_bar/app_top_bar.dart
+    - lib/design_system/components/app_search_field/app_search_field.dart
+    - lib/design_system/components/app_icon_button/app_icon_button.dart
+    - lib/design_system/components/app_avatar/app_avatar.dart
+    - lib/design_system/components/filter_sidebar/filter_sidebar.dart
+    - lib/design_system/components/app_slider/app_slider.dart
+    - lib/design_system/components/rental_picker_bar/rental_picker_bar.dart
+    - lib/design_system/components/rental_picker_panel/rental_picker_panel.dart
+    - lib/design_system/components/car_card/car_card.dart
+    - lib/design_system/components/app_button/app_button.dart
+    - lib/design_system/components/app_footer/app_footer.dart
+testes:
+  widget: test/features/category/category/category_screen_test.dart
+  golden: test/features/category/category/category_screen_golden_test.dart
+openspec:
+  change: openspec/changes/tela-category/proposal.md
+divergencias_conhecidas:
+  - "Volante (spec Manual/Electric) ainda não existe na biblioteca: setting-2 no lugar nos 9 cards."
+  - "Imagens dos carros e avatar são recortes provisórios do PNG (fundo branco)."
+  - "Filtros: linhas a 52 (imagem: 56) e grupos a 48 (imagem: ~56), arredondados para a escala; a lista fica mais curta."
+  - "Borda direita da barra de filtros em divider (imagem: #F5F7F9, mais clara)."
+  - "Seletor: painéis a 40 (imagem: 43); botão de troca 52 sem brilho (imagem: 60 com brilho); Drop-Off alinhado ao Pick-Up (na imagem está 5 pt mais alto)."
+  - "Seletor estreito: com o texto ~4% mais largo, 'Select your date' / 'Select your time' encostam na seta."
+  - "Seletor → cards 32 (imagem: 36); cards → 'Show more car' 48 (imagem: 64); página mais curta que o frame de 2204."
+  - "Limites do slider (0–130) são suposição do mock: a imagem só mostra o polegar em 'Max. $100.00'."
+  - "Rodapé: mesmas divergências da Home (cinzas mapeados para textMuted/divider, padding 48, colunas a 48)."
+  - "Textos ~3–6% mais estreitos na imagem (provável letter-spacing não documentado)."

@@ -134,6 +134,7 @@ void main() {
       'body': AppTextStyles.body,
       'bodySmall': AppTextStyles.bodySmall,
       'caption': AppTextStyles.caption,
+      'overline': AppTextStyles.overline,
     };
     expect(dart.keys.toSet(), estilos.keys.toSet());
     for (final MapEntry(:key, :value) in estilos.entries) {
@@ -141,6 +142,11 @@ void main() {
       expect(dart[key]!.fontSize, (e['tamanho'] as num).toDouble(), reason: key);
       expect(dart[key]!.height, (e['alturaLinha'] as num?)?.toDouble(),
           reason: key);
+      expect(
+        dart[key]!.letterSpacing,
+        (e['espacamentoLetras'] as num?)?.toDouble(),
+        reason: key,
+      );
     }
 
     final pesos = tipo['pesos'] as Map<String, dynamic>;
@@ -279,6 +285,11 @@ void main() {
     expect(AppSizes.pickerColumnGap, esp[seletor['gapColuna']]);
     expect(AppSizes.pickerLabelGap, esp[seletor['gapLabel']]);
     expect(AppSizes.pickerSwapGap, esp[seletor['gapTroca']]);
+    expect(
+      AppSizes.pickerPaddingHorizontalNarrow,
+      esp[seletor['paddingHorizontalEstreito']],
+    );
+    expect(AppSizes.pickerOverlapGap, esp[seletor['gapPaineisSobreposto']]);
     final rodape = comp['rodape'] as Map<String, dynamic>;
     expect(AppSizes.footerPadding, esp[rodape['padding']]);
     expect(AppSizes.footerLogoGap, esp[rodape['gapLogoTexto']]);
@@ -296,6 +307,26 @@ void main() {
     expect(AppSizes.pageGridGap, esp[pagina['gapGrade']]);
     expect(AppSizes.pageTitleInset, esp[pagina['recuoTitulo']]);
     expect(AppSizes.pageFooterGap, esp[pagina['gapRodape']]);
+    final filtro = comp['filtro'] as Map<String, dynamic>;
+    expect(AppSizes.filterSidebarWidth, filtro['largura']);
+    expect(AppSizes.filterPadding, esp[filtro['padding']]);
+    expect(AppSizes.dividerThickness, filtro['borda']);
+    expect(AppSizes.filterGroupGap, esp[filtro['gapGrupos']]);
+    expect(AppSizes.filterTitleGap, esp[filtro['gapTituloOpcoes']]);
+    expect(AppSizes.filterOptionGap, esp[filtro['gapOpcoes']]);
+    expect(AppSizes.filterCheckboxGap, esp[filtro['gapCaixaTexto']]);
+    expect(AppSizes.filterValueGap, esp[filtro['gapValor']]);
+    final slider = comp['slider'] as Map<String, dynamic>;
+    expect(AppSizes.sliderTrackHeight, esp[slider['trilho']]);
+    expect(slider['polegar'], 'tamanhoSm');
+    expect(AppSizes.sliderThumbSize, AppSizes.iconSm);
+    expect(AppSizes.sliderThumbRing, esp[slider['anel']]);
+    final categoria = comp['paginaCategoria'] as Map<String, dynamic>;
+    expect(AppSizes.categoryPadding, esp[categoria['padding']]);
+    expect(AppSizes.categoryColumns, categoria['colunas']);
+    expect(AppSizes.categorySectionGap, esp[categoria['gapSecoes']]);
+    expect(AppSizes.categoryGridGap, esp[categoria['gapGrade']]);
+    expect(AppSizes.categoryFooterGap, esp[categoria['gapRodape']]);
   });
 
   test('tema usa os tokens', () {
